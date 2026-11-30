@@ -165,7 +165,7 @@ binds {
 
     // Focus special workspaces
     Mod+F1 { focus-workspace "home"; }
-    Mod+F2 { focus-workspace "mail"; }
+    Mod+F2 { focus-workspace "comms"; }
     Mod+F3 { focus-workspace "todo"; }
     Mod+F4 { focus-workspace "vim"; }
     Mod+F5 { focus-workspace "auth"; }
@@ -174,12 +174,12 @@ binds {
     Mod+F8 { focus-workspace "dev"; }
     Mod+F9 { focus-workspace "project"; }
     Mod+F10 { focus-workspace "ssh"; }
-    Mod+F11 { focus-workspace "chat"; }
+    Mod+F11 { focus-workspace "disc"; }
     Mod+F12 { focus-workspace "audio"; }
 
     // Send to special workspaces
     Mod+Ctrl+F1 { move-window-to-workspace "home" focus=false; }
-    Mod+Ctrl+F2 { move-window-to-workspace "mail" focus=false; }
+    Mod+Ctrl+F2 { move-window-to-workspace "comms" focus=false; }
     Mod+Ctrl+F3 { move-window-to-workspace "todo" focus=false; }
     Mod+Ctrl+F4 { move-window-to-workspace "vim" focus=false; }
     Mod+Ctrl+F5 { move-window-to-workspace "auth" focus=false; }
@@ -188,7 +188,7 @@ binds {
     Mod+Ctrl+F8 { move-window-to-workspace "dev" focus=false; }
     Mod+Ctrl+F9 { move-window-to-workspace "project" focus=false; }
     Mod+Ctrl+F10 { move-window-to-workspace "ssh" focus=false; }
-    Mod+Ctrl+F11 { move-window-to-workspace "chat" focus=false; }
+    Mod+Ctrl+F11 { move-window-to-workspace "disc" focus=false; }
     Mod+Ctrl+F12 { move-window-to-workspace "audio" focus=false; }
 
     // Laptop keys

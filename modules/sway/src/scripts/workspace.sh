@@ -9,8 +9,8 @@
 workspace_names_conf="${XDG_CONFIG_HOME:-$HOME/.config}/sway/outputs/workspaces.conf"
 workspace_script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &> /dev/null && pwd)
 
-# Resolve a named workspace (e.g. "mail") to its "NUM:name" form (e.g.
-# "102:mail") by reading workspaces.conf (rendered from
+# Resolve a named workspace (e.g. "comms") to its "NUM:name" form (e.g.
+# "102:comms") by reading workspaces.conf (rendered from
 # workspaces.mako.conf's `named_workspaces` list), so callers don't have to
 # hardcode workspace numbers.
 #
@@ -27,7 +27,7 @@ workspace::resolve_name() {
 #
 # A bare number (e.g. "1") addresses an unnamed, per-output workspace and is
 # passed through unchanged. Anything else is looked up via
-# workspace::resolve_name(), so callers can say `workspace = "mail"` instead
+# workspace::resolve_name(), so callers can say `workspace = "comms"` instead
 # of hardcoding the number.
 #
 # Usage: workspace::resolve <name>

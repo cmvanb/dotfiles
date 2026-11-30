@@ -11,9 +11,9 @@
 # `workspace` is optional on terminal/browser/app entries: omit it to rely on
 # winrules.conf's `assign` rule for that program, or set it to override.
 #
-# `workspace` takes a named workspace's name (e.g. "mail"), resolved at
+# `workspace` takes a named workspace's name (e.g. "comms"), resolved at
 # launch time against workspaces.conf to its "NUM:name" form (e.g.
-# "102:mail") -- no need to remember the number. A bare number (e.g. "1")
+# "102:comms") -- no need to remember the number. A bare number (e.g. "1")
 # addresses an unnamed, per-output workspace directly.
 #
 # `workspace_name` renames the entry's `workspace` via rename-workspace.sh
@@ -26,10 +26,10 @@
 
 [[entry]]
 type = "browser"
-workspace = "mail"
+workspace = "comms"
 session = "mail"
 wait_for_network = true
 
 [[entry]]
 type = "focus"
-workspace = "mail"
+workspace = "comms"
