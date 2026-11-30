@@ -43,6 +43,15 @@ window-rule {
     draw-border-with-background false
 }
 
+// Column widths
+//------------------------------------------------------------------------------
+
+window-rule {
+    match app-id=r#"^org\.qutebrowser\.qutebrowser$"#
+
+    default-column-width { proportion 0.45; }
+}
+
 // Floating windows
 //------------------------------------------------------------------------------
 
