@@ -64,7 +64,9 @@ Before the first response, list the full filesystem path of every instruction fi
 
 ## Working Directory
 
-Confine every write to the current working directory. Get explicit approval from the user before attempting writes outside of the CWD.
+- Confine project writes to the current working directory.
+- Store temporary artifacts only in an appropriate task-specific subdirectory of `/tmp`.
+- Get explicit approval from the user before attempting other writes outside of the CWD.
 
 The CWD may be a git worktree rather than the primary checkout. Confirm the active branch before writing. Never read for action or write into a sibling worktree or any other checkout outside the working directory.
 
