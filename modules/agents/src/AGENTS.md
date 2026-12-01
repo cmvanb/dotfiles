@@ -30,6 +30,7 @@ Verify before concluding. Every claim about system state must be backed by direc
 
 Observations can expire between user session messages.
 Repeat a check before assuming system state that may have changed.
+Never restate an observation without a fresh check.
 
 ## Execution
 
