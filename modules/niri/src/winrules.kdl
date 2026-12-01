@@ -48,6 +48,8 @@ window-rule {
 
 window-rule {
     match app-id=r#"^org\.qutebrowser\.qutebrowser$"#
+    match app-id=r#"^chromium$"#
+    match app-id=r#"^teams-for-linux$"#
 
     default-column-width { proportion 0.45; }
 }
