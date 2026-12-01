@@ -47,6 +47,7 @@ qutebrowser::install () {
     fs::force_link "$src/userscripts/rebuild-grease-styles.py" "$XDG_DATA_HOME/qutebrowser/userscripts/rebuild-grease-styles.py"
     fs::force_link "$src/userscripts/readability.py" "$XDG_DATA_HOME/qutebrowser/userscripts/readability.py"
     fs::force_link "$src/userscripts/qute-rbw" "$XDG_DATA_HOME/qutebrowser/userscripts/qute-rbw"
+    fs::force_link "$src/userscripts/toggle-setting.sh" "$XDG_DATA_HOME/qutebrowser/userscripts/toggle-setting.sh"
 
     fs::ensure_directory "$XDG_SCRIPTS_HOME"
     fs::force_link "$src/add-bookmark.sh" "$XDG_SCRIPTS_HOME/add-bookmark.sh"
@@ -95,6 +96,7 @@ qutebrowser::uninstall () {
     fs::remove "$XDG_DATA_HOME/qutebrowser/userscripts/rebuild-grease-styles.py"
     fs::remove "$XDG_DATA_HOME/qutebrowser/userscripts/readability.py"
     fs::remove "$XDG_DATA_HOME/qutebrowser/userscripts/qute-rbw"
+    fs::remove "$XDG_DATA_HOME/qutebrowser/userscripts/toggle-setting.sh"
 
     fs::remove "$XDG_SCRIPTS_HOME/add-bookmark.sh"
     fs::remove "$XDG_SCRIPTS_HOME/browse.sh"

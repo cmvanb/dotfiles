@@ -521,13 +521,12 @@ config.bind('<F11>', 'view-source')
 config.bind('<F12>', 'devtools')
 
 # Javascript
-# TODO: Improve the message output by converting these commands to userscripts.
-config.bind('tj', 'config-cycle -p -t -u *://*.{url:host}/* content.javascript.enabled ;; reload ;; spawn notify-send \"Toggled javascript for: {url:host}\"')
-config.bind('tJ', 'config-cycle -p -u *://*.{url:host}/* content.javascript.enabled ;; reload ;; spawn notify-send \"Toggled javascript for: {url:host}\"')
+config.bind('tj', 'spawn --userscript toggle-setting.sh -t content.javascript.enabled javascript')
+config.bind('tJ', 'spawn --userscript toggle-setting.sh content.javascript.enabled javascript')
 
 # Dark mode
-config.bind('td', 'config-cycle -p -t -u *://*.{url:host}/* colors.webpage.darkmode.enabled ;; reload ;; spawn notify-send \"Toggled dark mode for: {url:host}\"')
-config.bind('tD', 'config-cycle -p -u *://*.{url:host}/* colors.webpage.darkmode.enabled ;; reload ;; spawn notify-send \"Toggled dark mode for: {url:host}\"')
+config.bind('td', 'spawn --userscript toggle-setting.sh -t colors.webpage.darkmode.enabled "dark mode"')
+config.bind('tD', 'spawn --userscript toggle-setting.sh colors.webpage.darkmode.enabled "dark mode"')
 
 # Printing
 config.bind('<Ctrl-p>', 'print')
