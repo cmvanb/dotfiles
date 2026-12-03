@@ -89,8 +89,8 @@ binds {
     // Center window
     Mod+C { center-window; }
 
-    // Cycle column width
-    Mod+F { switch-preset-column-width; }
+    // Cycle column width, or window height on a portrait output
+    Mod+F { spawn-sh "$XDG_CONFIG_HOME/niri/scripts/cycle-preset-size.sh"; }
 
     // Toggle window fullscreen
     Mod+Alt+F { fullscreen-window; }
