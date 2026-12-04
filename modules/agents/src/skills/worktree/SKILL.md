@@ -13,7 +13,7 @@ For each `wt` command, `wt <command> --help` gives the full reference.
 ## Create the worktree
 
 1. Record the path of the main checkout.
-2. Name the branch by the rules of the `git` skill.
+2. Load the `git` skill and name the branch by its rules.
 3. Create the branch and its worktree:
 
    ```bash
