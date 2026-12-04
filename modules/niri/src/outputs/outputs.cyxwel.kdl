@@ -24,3 +24,6 @@ output "DP-4" {
         default-column-width { proportion 1.0; }
     }
 }
+
+// Window rule widths override the output default above.
+spawn-sh-at-startup "$XDG_CONFIG_HOME/niri/scripts/full-width.sh DP-4"
