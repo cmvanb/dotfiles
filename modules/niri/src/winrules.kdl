@@ -43,6 +43,16 @@ window-rule {
     draw-border-with-background false
 }
 
+// Fullscreen
+//------------------------------------------------------------------------------
+
+window-rule {
+    // Beyond All Reason game engine; the Electron launcher has a different app-id.
+    match app-id=r#"^spring$"#
+
+    open-fullscreen true
+}
+
 // Column widths
 //------------------------------------------------------------------------------
 
