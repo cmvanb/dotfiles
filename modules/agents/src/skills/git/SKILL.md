@@ -22,6 +22,7 @@ description: Apply git conventions for commits and version control.
 - Split a refactor from the feature or fix that motivated it.
 - A commit adds at most 300 lines, ideally under 200 lines across one or
   two files.
+  Generated files and lockfiles do not count.
 - Order commits so each builds on the concept of the one before it.
   A reviewer follows the history as the process that built the change.
 

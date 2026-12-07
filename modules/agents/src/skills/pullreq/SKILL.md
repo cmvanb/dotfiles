@@ -12,8 +12,11 @@ The `git` skill owns the commits and branches inside a pull request.
 ## Size
 
 - A pull request adds at most 1000 lines.
-  Deleted lines do not count.
-- Count every added line, including generated files and lockfiles.
+  Deleted lines, generated files, and lockfiles do not count.
+- A generated file is one that a tool writes from a committed source, and
+  that a command in the project reproduces.
+- Commit a generated file or lockfile with the change to its source, so a
+  reviewer reviews the source and can regenerate the output.
 - When the work exceeds the limit, split it into a stack.
 
 ## Stacks
