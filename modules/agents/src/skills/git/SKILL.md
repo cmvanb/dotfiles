@@ -20,6 +20,10 @@ description: Apply git conventions for commits and version control.
 - Each commit must represent exactly one logical change.
 - Never bundle unrelated changes into one commit.
 - Split a refactor from the feature or fix that motivated it.
+- A commit adds at most 300 lines, ideally under 200 lines across one or
+  two files.
+- Order commits so each builds on the concept of the one before it.
+  A reviewer follows the history as the process that built the change.
 
 ## Integrating Upstream
 
