@@ -106,10 +106,6 @@ az repos pr update --org "$ORG" --id <id> --status abandoned
 az repos pr set-vote --org "$ORG" --id <id> --vote approve
 ```
 
-### Target the parent in a stack
-
-Each child targets its parent. Only the root targets the trunk.
-
 ### Write the description
 
 Build the description in a shell variable with a quoted heredoc.
@@ -143,10 +139,6 @@ az repos pr show --org "$ORG" --id <id> --query description -o tsv
 The output round-trips without loss. Use it as a backup before an update.
 
 ## Retarget a pull request
-
-> [!CAUTION]
-> Never abandon and recreate a pull request to change its target.
-> Comments, votes, and history are lost.
 
 ### Why the CLI cannot do it
 

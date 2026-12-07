@@ -67,12 +67,8 @@ fj pr merge <id> --method squash --delete
 
 `fj pr depend` and `fj pr block` manage issue dependencies directly.
 
-> [!CAUTION]
-> Always retarget a pull request through the REST API.
-> `fj pr edit` has no base-branch subcommand, and closing and recreating a
-> pull request destroys reviews, comments, and history.
-
-Retarget a pull request:
+Retarget a pull request through the REST API, because `fj pr edit` has no
+base-branch subcommand:
 
 ```bash
 jq -n --arg base "<branch>" '{base: $base}' \

@@ -54,11 +54,7 @@ gh pr ready <id>
 gh pr checks <id> --required
 ```
 
-> [!CAUTION]
-> Always retarget a pull request with `gh pr edit <id> --base <branch>`.
-> Closing and recreating a pull request destroys reviews, comments, and
-> history.
-> Renaming the head branch of an open pull request closes it.
+Retarget a pull request with `gh pr edit <id> --base <branch>`.
 
 Inspect failed Actions runs directly:
 
