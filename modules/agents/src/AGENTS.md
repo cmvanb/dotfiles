@@ -27,6 +27,7 @@ Move detailed topics into `.agents/` files and index each one in `AGENTS.md`.
 ## Never Assume, Always Verify
 
 Verify before concluding. Every claim about system state must be backed by direct and recent observation.
+Observe through read-only means only. A check that can change the system or run unknown code is an action.
 
 Observations can expire between user session messages.
 Repeat a check before assuming system state that may have changed.
