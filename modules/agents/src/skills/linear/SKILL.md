@@ -100,6 +100,11 @@ Set the same numeric value in every sort field with `issueUpdate`.
 Linear can adjust a value that collides with another issue.
 Read back every sort field after the update and confirm the final order.
 
+`issueCreate` ignores the sort fields and puts a new issue at the top of
+every view.
+Set the order of each new issue with `issueUpdate` right after you create
+it.
+
 ```bash
 jq -n --arg id "<ISSUE-ID>" --argjson order 100 '{
   query: "mutation($id: String!, $order: Float!) { issueUpdate(id: $id, input: { sortOrder: $order, subIssueSortOrder: $order, prioritySortOrder: $order }) { success issue { sortOrder subIssueSortOrder prioritySortOrder } } }",
