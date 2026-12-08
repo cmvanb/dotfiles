@@ -46,8 +46,8 @@ Never restate an observation without a fresh check.
 
 ## Questions
 
-- Before a question, give the user the context to answer it as a normal response.
-- Ask using available question tools, with only the question in it.
+- Present the information a decision needs in a response that ends the turn.
+- Use question tools only for decisions that need no information beyond the question.
 
 ## Writing Style
 
