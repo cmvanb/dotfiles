@@ -35,6 +35,21 @@ NOTIFIED = STATE_DIR / "notified.json"
 
 APP_NAME = "System Update"
 
+# Known pacman failures, most specific first.
+PACMAN_ERRORS = (
+    (r"unable to lock database", "Database locked"),
+    (r"not enough free disk space", "Disk full"),
+    (r"Could not resolve host|Resolving timed out", "No network"),
+    (r"Connection timed out|Failed to connect|Operation too slow", "Mirrors unreachable"),
+    (r"PGP signature|unknown trust|could not be looked up remotely|signature from", "Bad signature"),
+    (r"conflicting files|exists in filesystem", "File conflict"),
+    (r"are in conflict", "Package conflict"),
+    (r"satisfy dependenc|breaks dependency", "Dependency conflict"),
+    (r"failed retrieving file", "Download failed"),
+    (r"failed to synchronize", "Sync failed"),
+    (r"failed to commit transaction", "Install failed"),
+)
+
 
 @dataclass
 class Status:
@@ -89,6 +104,18 @@ def parse_time(value):
         return datetime.fromisoformat(value)
     except (TypeError, ValueError):
         return None
+
+
+def describe_error(output):
+    """Short description of pacman error output."""
+    for pattern, message in PACMAN_ERRORS:
+        if re.search(pattern, output):
+            return message
+    errors = [line for line in output.splitlines() if line.startswith("error: ")]
+    if not errors:
+        return "Unknown error"
+    first = errors[0].removeprefix("error: ")
+    return first if len(first) <= 40 else first[:39] + "…"
 
 
 # Status sources
@@ -158,7 +185,8 @@ def build_status():
     system = read_json(SYSTEM_STATUS)
     status.pacman_status = system.get("status", "ok")
     status.pacman_timestamp = system.get("timestamp", "")
-    status.pacman_error = system.get("error", "")
+    if status.pacman_status == "failed":
+        status.pacman_error = describe_error(system.get("error", ""))
     status.pacman_upgraded_count = system.get("upgraded_count", 0)
 
     # A later successful transaction, e.g. a manual upgrade, resolves a failure.
@@ -187,7 +215,7 @@ def build_status():
 def summary(status):
     lines = []
     if status.pacman_status == "failed":
-        lines.append(f"Background upgrade failed at {status.pacman_timestamp}: {status.pacman_error or 'unknown error'}")
+        lines.append(f"Background upgrade failed: {status.pacman_error}")
     elif status.pacman_timestamp:
         lines.append(f"Background upgrade ok at {status.pacman_timestamp} ({status.pacman_upgraded_count} packages)")
     if status.reboot_required:
@@ -242,20 +270,19 @@ def alerts(status):
     if status.pacman_status == "failed":
         active["error"] = (
             fingerprint([status.pacman_timestamp, status.pacman_error]), "critical", "dialog-error-symbolic",
-            "System upgrade failed", f"{status.pacman_error or 'Unknown error'}\nRun sysupdate to fix.")
+            "Upgrade failed", status.pacman_error)
     if status.reboot_required:
         active["reboot"] = (
             fingerprint(status.installed_kernel), "normal", "system-reboot-symbolic",
-            "Reboot required", f"Kernel {status.installed_kernel} installed, running {status.running_kernel}.")
+            "Reboot required", f"Kernel {status.installed_kernel}")
     if status.pacnew_count:
         active["pacnew"] = (
             fingerprint(status.pacnew_files), "normal", "dialog-warning-symbolic",
-            f"{status.pacnew_count} .pacnew files", "Review them with sysupdate pacnew.")
+            f"{status.pacnew_count} .pacnew files", "Run sysupdate pacnew")
     if status.aur_count:
-        names = ", ".join(p["name"] for p in status.aur_packages)
         active["aur"] = (
             fingerprint(status.aur_packages), "normal", "software-update-available-symbolic",
-            f"{status.aur_count} AUR updates", f"{names}\nReview them with sysupdate.")
+            f"{status.aur_count} AUR updates", "Run sysupdate")
     return active
 
 
