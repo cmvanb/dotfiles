@@ -79,7 +79,6 @@ Anything posted under a user account is published in the user's voice.
 Obtain explicit user approval for the exact content and destination before
 publishing comments, messages, reviews, or ticket updates.
 Reading and drafting need no approval.
-This rule takes precedence over every skill and playbook.
 
 ## Development Environment
 
