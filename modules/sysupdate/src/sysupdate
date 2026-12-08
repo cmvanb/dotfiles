@@ -25,6 +25,7 @@ from datetime import datetime
 from pathlib import Path
 
 SYSTEM_STATUS = Path("/var/lib/sysupdate/status.json")
+HOLDS = Path("/var/lib/sysupdate/holds")
 PACMAN_LOG = Path("/var/log/pacman.log")
 PACMAN_LOG_TAIL = 1 << 20
 KERNEL_PACKAGES = ("linux", "linux-lts", "linux-zen", "linux-hardened")
@@ -311,6 +312,30 @@ def heading(text):
     print(f"\n\033[1m:: {text}\033[0m", flush=True)
 
 
+def held_packages():
+    """Packages held back while the repo build named in their hold is current.
+
+    Each line of HOLDS reads "<package> <until> <version>". sysupdate-pacman
+    drops released holds from the file.
+    """
+    try:
+        lines = HOLDS.read_text().splitlines()
+    except OSError:
+        return []
+
+    held = []
+    for line in lines:
+        parts = line.split()
+        if len(parts) != 3:
+            continue
+        package, until, version = parts
+        info = run("pacman", "-Si", until) or ""
+        match = re.search(r"^Version\s*:\s*(\S+)", info, re.MULTILINE)
+        if match and match.group(1) == version:
+            held.append(package)
+    return held
+
+
 def official_updates():
     """Whether official repositories have updates, per checkupdates."""
     try:
@@ -326,7 +351,9 @@ def interactive(force_pacman):
 
     if force_pacman or status.pacman_status == "failed" or official_updates():
         heading("Official packages")
-        subprocess.run(["sudo", "pacman", "-Syu"])
+        if subprocess.run(["sudo", "pacman", "-Sy"]).returncode == 0:
+            ignore = [arg for package in held_packages() for arg in ("--ignore", package)]
+            subprocess.run(["sudo", "pacman", "-Su", *ignore])
 
     heading("AUR packages")
     subprocess.run(["paru", "-Sua"])
