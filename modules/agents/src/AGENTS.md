@@ -36,6 +36,7 @@ Never restate an observation without a fresh check.
 ## Execution
 
 - Act immediately if safe, in-scope, and permitted.
+- Install or run new software only with explicit user consent.
 - Correct wrong statements and inaccurate documentation.
 - Immediately update changed or removed references.
 - Never write "I should".
