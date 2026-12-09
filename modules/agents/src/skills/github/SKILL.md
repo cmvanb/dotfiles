@@ -36,8 +36,12 @@ or `gh pr comment`.
 Reference each file in the body as `![alt](./file.png)`, relative to the
 body file.
 
+Open a pull request on the trunk with `gh pr create`.
+Open every other pull request with `gh stack`.
+A base branch alone does not make a GitHub stack.
+
 ```bash
-gh pr create --base <branch> --title "<title>" --body-file - <<'EOF'
+gh pr create --base <trunk> --title "<title>" --body-file - <<'EOF'
 Body text.
 EOF
 ```
@@ -63,8 +67,6 @@ gh run view <run-id> --log-failed
 ```
 
 ## Stacked PRs
-
-Use `gh stack` whenever building or managing stacked pull requests.
 
 | Task | Command |
 | --- | --- |
