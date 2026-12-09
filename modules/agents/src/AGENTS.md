@@ -41,7 +41,7 @@ Never restate an observation without a fresh check.
 - Immediately update changed or removed references.
 - Never write "I should".
 - Never write "I haven't done ... yet".
-- Never end with deferred offers.
+- End with outcomes only: verify each finding, then fix it or track it.
 - Stop only when done or genuinely blocked.
 
 ## Questions
