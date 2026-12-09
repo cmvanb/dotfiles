@@ -100,10 +100,11 @@ Set the same numeric value in every sort field with `issueUpdate`.
 Linear can adjust a value that collides with another issue.
 Read back every sort field after the update and confirm the final order.
 
-`issueCreate` ignores the sort fields and puts a new issue at the top of
-every view.
-Set the order of each new issue with `issueUpdate` right after you create
-it.
+`issueCreate` sets no priority and puts a new issue at the top of every
+view.
+Right after you create it, set its priority from the issues it blocks,
+and its order, with `issueUpdate`.
+Grooming never raises priority or moves work up.
 
 ```bash
 jq -n --arg id "<ISSUE-ID>" --argjson order 100 '{
@@ -114,3 +115,6 @@ jq -n --arg id "<ISSUE-ID>" --argjson order 100 '{
   -H "Authorization: $LINEAR_API_KEY" \
   -d @- | jq
 ```
+
+When you split an issue, search all descriptions for its ID and update
+each reference.
