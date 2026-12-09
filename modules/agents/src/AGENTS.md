@@ -78,6 +78,8 @@ The CWD may be a git worktree rather than the primary checkout. Confirm the acti
 Anything posted under a user account is published in the user's voice.
 Obtain explicit user approval for the exact content and destination before
 publishing comments, messages, reviews, or ticket updates.
+Ask for that approval in a response that shows the full final text, even
+when a file holds the draft.
 Reading and drafting need no approval.
 
 ## Development Environment
