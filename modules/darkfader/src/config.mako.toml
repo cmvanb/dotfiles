@@ -1,0 +1,45 @@
+#-------------------------------------------------------------------------------
+# darkfader configuration
+#-------------------------------------------------------------------------------
+
+[font]
+family = "${font_sans}"
+mono = "${font_mono}"
+
+[colors]
+# Surfaces
+background = "${color_hash('gtk_window_bg')}"
+bar = "${color_hash('gtk_headerbar_bg')}"
+panel = "${color_hash('gtk_sidebar_bg')}"
+panel_edge = "${color_hash('secondary_6')}"
+recess = "${color_hash('canvas')}"
+popover = "${color_hash('gtk_popover_bg')}"
+button = "${color_hash('secondary_5')}"
+hover = "${color_hash('secondary_6')}"
+shadow = "${color_hash('shadow')}"
+
+# Text
+text = "${color_hash('gtk_window_fg')}"
+text_dim = "${color_hash('text_9')}"
+text_faint = "${color_hash('text_6')}"
+lcd = "${color_hash('cyan_7')}"
+
+# Section accents
+outputs = "${color_hash('primary_13')}"
+playback = "${color_hash('green_5')}"
+inputs = "${color_hash('orange_6')}"
+recording = "${color_hash('purple_6')}"
+configuration = "${color_hash('cyan_6')}"
+
+# Keys
+mute = "${color_hash('red_5')}"
+default = "${color_hash('green_6')}"
+
+# Meters
+meter_low = "${color_hash('green_5')}"
+meter_mid = "${color_hash('yellow_5')}"
+meter_high = "${color_hash('red_5')}"
+
+# Controls
+fader_cap = "${color_hash('gray_14')}"
+knob = "${color_hash('secondary_7')}"
