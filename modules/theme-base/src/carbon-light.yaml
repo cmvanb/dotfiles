@@ -110,16 +110,16 @@ colors:
   red_9: &red_9 "#83392c"
 
   # Orange (90-99)
-  orange_0: &orange_0 "#ffe6e0"
-  orange_1: &orange_1 "#e9c3b2"
-  orange_2: &orange_2 "#e19569"
-  orange_3: &orange_3 "#c67539"
-  orange_4: &orange_4 "#b25e00"
-  orange_5: &orange_5 "#9a5300"
-  orange_6: &orange_6 "#844900"
-  orange_7: &orange_7 "#784300"
-  orange_8: &orange_8 "#6d3c00"
-  orange_9: &orange_9 "#623500"
+  orange_0: &orange_0 "#ffe7e0"
+  orange_1: &orange_1 "#e4b4a4"
+  orange_2: &orange_2 "#dd8155"
+  orange_3: &orange_3 "#c66829"
+  orange_4: &orange_4 "#b25a00"
+  orange_5: &orange_5 "#9e5500"
+  orange_6: &orange_6 "#8f5100"
+  orange_7: &orange_7 "#844900"
+  orange_8: &orange_8 "#7a4300"
+  orange_9: &orange_9 "#6e3c00"
 
   # Yellow (100-109)
   # Gold: high steps are capped so they stay mustard.

@@ -111,17 +111,20 @@ colors:
   red_9: &red_9 "#ffaa99"
 
   # Orange (90-99)
-  # generate-color-gradient-palette.py --samples 10 --start '#330700' --middle '#ff9000' --end '#ffd070'  --midpoint 0.6 --curve linear
-  orange_0: &orange_0 "#330700"
-  orange_1: &orange_1 "#551e00"
-  orange_2: &orange_2 "#783500"
-  orange_3: &orange_3 "#9b4d00"
-  orange_4: &orange_4 "#be6400"
-  orange_5: &orange_5 "#e17b00"
-  orange_6: &orange_6 "#ffa321"
-  orange_7: &orange_7 "#ffb23b"
-  orange_8: &orange_8 "#ffc155"
-  orange_9: &orange_9 "#ffd070"
+  # OKLCH ramp, L 0.21 to 0.885. Lightness steps grow quadratically with
+  # distance from step 6, so the middle holds the finest shades. Hue climbs
+  # from 36 to 78 with the 1.5 power of relative lightness. Chroma is 99% of
+  # the sRGB maximum.
+  orange_0: &orange_0 "#320700"
+  orange_1: &orange_1 "#661f01"
+  orange_2: &orange_2 "#8e3902"
+  orange_3: &orange_3 "#ac5104"
+  orange_4: &orange_4 "#c46505"
+  orange_5: &orange_5 "#d77707"
+  orange_6: &orange_6 "#e78808"
+  orange_7: &orange_7 "#f7990a"
+  orange_8: &orange_8 "#feb245"
+  orange_9: &orange_9 "#ffd18a"
 
   # Yellow (100-109)
   # generate-color-gradient-palette.py --samples 10 --start '#220a00' --middle '#ffcc10' --end '#ffff99'  --midpoint 0.45 --curve linear
