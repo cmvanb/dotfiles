@@ -44,6 +44,7 @@ Never restate an observation without a fresh check.
 - Never write "I haven't done ... yet".
 - End with outcomes only: verify each finding, then fix it or track it.
 - Stop only when done or genuinely blocked.
+- When a tool call is denied, find the matching rule in the active permission config, then adapt.
 
 ## Questions
 
