@@ -26,7 +26,7 @@ lcd = "${color_hash('cyan_7')}"
 
 # Section accents
 outputs = "${color_hash('primary_13')}"
-playback = "${color_hash('green_5')}"
+playback = "${color_hash('green_4')}"
 inputs = "${color_hash('orange_6')}"
 recording = "${color_hash('purple_7')}"
 configuration = "${color_hash('cyan_6')}"
