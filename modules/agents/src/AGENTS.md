@@ -45,6 +45,7 @@ Never restate an observation without a fresh check.
 - End with outcomes only: verify each finding, then fix it or track it.
 - Stop only when done or genuinely blocked.
 - When a tool call is denied, find the matching rule in the active permission config, then adapt.
+- Never read environment variables in bulk.
 
 ## Questions
 
