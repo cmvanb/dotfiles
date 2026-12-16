@@ -1,0 +1,11 @@
+# Workspace session for communication.
+
+[[entry]]
+type = "browser"
+workspace = "comms"
+session = "mail"
+wait_for_network = true
+
+[[entry]]
+type = "focus"
+workspace = "comms"
