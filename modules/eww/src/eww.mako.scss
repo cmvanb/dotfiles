@@ -251,7 +251,10 @@ tooltip {
 .card {
     background: $card;
     border: 3px solid $card-border;
-    padding: 13px;
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-top: 22px;
+    padding-bottom: 16px;
 }
 
 // Threshold states color a panel's value, icon, graph and progress bar like
@@ -284,7 +287,6 @@ tooltip {
 
 .placeholder {
     color: $muted;
-    padding: 12px;
 }
 
 .big-value { font-size: ${int(font_size_xxlarge) + 12}px; }
