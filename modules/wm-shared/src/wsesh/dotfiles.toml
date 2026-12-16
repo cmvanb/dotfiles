@@ -4,6 +4,7 @@
 type = "browser"
 workspace = "config"
 session = "forges"
+width = "66.667%"
 wait_for_network = true
 
 [[entry]]
