@@ -64,7 +64,7 @@
     (section-title :label "Last 7 days" :detail "$${openrouter.days_spend}")
     (box :class "days" :space-evenly true :spacing 6
       (for day in {openrouter.days}
-        (box :orientation "v" :space-evenly false :spacing 2 :tooltip {day.tooltip}
+        (box :orientation "v" :space-evenly false :spacing 8 :tooltip {day.tooltip}
           (progress :vexpand true :halign "center" :orientation "v" :flipped true :value {day.value})
           (label :class {day.today ? "day today" : "day"} :text {day.label}))))))
 
