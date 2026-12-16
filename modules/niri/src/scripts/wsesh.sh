@@ -3,8 +3,7 @@
 # Workspace sessions (wsesh)
 #
 # Launches a named set of programs into niri workspaces, defined in
-# $XDG_CONFIG_HOME/wsesh/<name>.toml. See
-# wsesh/default.toml for the entry format (terminal, browser, app, focus).
+# $XDG_CONFIG_HOME/wsesh/<name>.toml.
 #-------------------------------------------------------------------------------
 
 set -euo pipefail
