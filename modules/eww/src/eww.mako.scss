@@ -356,7 +356,15 @@ progressbar.level {
 }
 
 .meter, .section-title {
+    margin-bottom: 8px;
     .meter-detail { color: $muted; font-size: ${font_size_medium}px; }
+}
+
+.provider-title {
+    margin-bottom: 16px;
+}
+.section-title {
+    margin-bottom: 8px;
 }
 
 .meter {
@@ -426,6 +434,7 @@ scale {
 }
 
 .days {
+    margin-bottom: 8px;
     min-height: 64px;
 
     progressbar trough {

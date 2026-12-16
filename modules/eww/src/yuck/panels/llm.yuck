@@ -10,7 +10,7 @@
     (openrouter-usage)))
 
 (defwidget provider-title [text icon]
-  (box :space-evenly false :spacing 8
+  (box :class "provider-title" :space-evenly false :spacing 8
     (icon :name icon :class "small")
     (label :class "card-title" :halign "start" :text text)))
 
