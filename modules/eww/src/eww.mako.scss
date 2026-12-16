@@ -424,7 +424,11 @@ scale {
 .days {
     min-height: 64px;
 
-    progressbar trough, progressbar progress { min-width: 18px; }
+    progressbar trough {
+        min-width: 18px;
+        border-radius: 0;
+    }
+    progressbar progress { min-width: 18px; border-radius: 0; }
     .day { color: $muted; font-size: ${font_size_small}px; }
     .day.today { color: $accent; }
 }
