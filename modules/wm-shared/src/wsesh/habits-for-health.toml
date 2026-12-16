@@ -4,11 +4,13 @@
 type = "browser"
 workspace = "dev"
 session = "omnia-hfh-cicd"
+width = "66.667%"
 
 [[entry]]
 type = "browser"
 workspace = "dev"
 session = "omnia-hfh-tickets"
+width = "66.667%"
 focused = true
 
 [[entry]]
