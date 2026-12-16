@@ -353,9 +353,11 @@ progressbar.level {
     }
 }
 
-.meter {
+.meter, .section-title {
     .meter-detail { color: $muted; font-size: ${font_size_medium}px; }
+}
 
+.meter {
     &.medium progress { background: $medium; }
     &.heavy progress { background: $heavy; }
     &.critical progress { background: $critical; }

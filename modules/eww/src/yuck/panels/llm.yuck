@@ -55,7 +55,7 @@
         (row :key "This month" :value "$${openrouter.month}")))))
 
 (defwidget section-title [label detail]
-  (box :space-evenly false
+  (box :class "section-title" :space-evenly false
     (label :class "meter-label" :halign "start" :hexpand true :text label)
     (label :class "meter-detail" :halign "end" :text detail)))
 
