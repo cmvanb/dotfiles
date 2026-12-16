@@ -10,6 +10,7 @@ type = "terminal"
 workspace = "dev"
 cwd = "~/Code/icd-api"
 command = "opencode"
+width = "45%"
 focused = true
 
 [[entry]]

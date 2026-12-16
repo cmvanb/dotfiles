@@ -23,6 +23,7 @@ type = "terminal"
 workspace = "dev"
 cwd = "~/Code/habits-for-health"
 command = "opencode"
+width = "45%"
 
 [[entry]]
 type = "terminal"

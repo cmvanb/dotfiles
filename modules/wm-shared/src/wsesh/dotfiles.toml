@@ -17,6 +17,7 @@ type = "terminal"
 workspace = "config"
 cwd = "~/Code/dotfiles"
 command = "opencode"
+width = "45%"
 focused = true
 
 [[entry]]

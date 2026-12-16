@@ -10,6 +10,7 @@ type = "terminal"
 workspace = "system"
 cwd = "~/Code/manifesto"
 command = "opencode"
+width = "45%"
 focused = true
 
 [[entry]]

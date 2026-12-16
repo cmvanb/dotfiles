@@ -10,6 +10,7 @@ type = "terminal"
 workspace = "vim"
 cwd = "~/Code/dotfiles/modules/nvim/src"
 command = "opencode"
+width = "45%"
 focused = true
 
 [[entry]]
