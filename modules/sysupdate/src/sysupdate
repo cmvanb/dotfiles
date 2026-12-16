@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""System update status, notifications and interactive upgrades.
+"""System update status and interactive upgrades.
 
 Official packages upgrade in the background through a system service that
 writes /var/lib/sysupdate/status.json. This tool combines that result with
@@ -7,12 +7,11 @@ live local state (running kernel, AUR updates, .pacnew files) into one status.
 
 Usage: sysupdate [--pacman]      # interactive pacman, AUR and reboot flow
        sysupdate status [--json] # local status, no network
-       sysupdate check           # refresh AUR updates and notify on changes
+       sysupdate check           # refresh AUR updates
        sysupdate pacnew          # interactively diff and merge .pacnew files
 """
 
 import argparse
-import hashlib
 import json
 import os
 import re
@@ -32,9 +31,6 @@ KERNEL_PACKAGES = ("linux", "linux-lts", "linux-zen", "linux-hardened")
 
 STATE_DIR = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state") / "sysupdate"
 AUR_CACHE = STATE_DIR / "aur.json"
-NOTIFIED = STATE_DIR / "notified.json"
-
-APP_NAME = "System Update"
 
 # Known pacman failures, most specific first.
 PACMAN_ERRORS = (
@@ -230,7 +226,7 @@ def summary(status):
     return "\n".join(lines)
 
 
-# AUR refresh and notifications
+# AUR refresh
 # ------------------------------------------------------------------------------
 
 def refresh_aur():
@@ -259,50 +255,6 @@ def refresh_aur():
         "packages": packages,
         "error": error,
     })
-
-
-def fingerprint(value):
-    return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()[:16]
-
-
-def alerts(status):
-    """Active alerts as {kind: (fingerprint, urgency, icon, summary, body)}."""
-    active = {}
-    if status.pacman_status == "failed":
-        active["error"] = (
-            fingerprint([status.pacman_timestamp, status.pacman_error]), "critical", "dialog-error-symbolic",
-            "Upgrade failed", status.pacman_error)
-    if status.reboot_required:
-        active["reboot"] = (
-            fingerprint(status.installed_kernel), "normal", "system-reboot-symbolic",
-            "Reboot required", f"Kernel {status.installed_kernel}")
-    if status.pacnew_count:
-        active["pacnew"] = (
-            fingerprint(status.pacnew_files), "normal", "dialog-warning-symbolic",
-            f"{status.pacnew_count} .pacnew files", "Run sysupdate pacnew")
-    if status.aur_count:
-        active["aur"] = (
-            fingerprint(status.aur_packages), "normal", "software-update-available-symbolic",
-            f"{status.aur_count} AUR updates", "Run sysupdate")
-    return active
-
-
-def notify(urgency, icon, title, body):
-    try:
-        subprocess.run(["notify-send", "-a", APP_NAME, "-u", urgency, "-i", icon, title, body])
-    except OSError:
-        pass
-
-
-def check():
-    refresh_aur()
-    notified = read_json(NOTIFIED)
-    current = {}
-    for kind, (key, urgency, icon, title, body) in alerts(build_status()).items():
-        if notified.get(kind) != key:
-            notify(urgency, icon, title, body)
-        current[kind] = key
-    write_json(NOTIFIED, current)
 
 
 # Interactive upgrade
@@ -455,7 +407,7 @@ def main():
     commands = parser.add_subparsers(dest="command")
     status_parser = commands.add_parser("status", help="show local update status")
     status_parser.add_argument("--json", action="store_true", help="print status as JSON")
-    commands.add_parser("check", help="refresh AUR updates and notify on changes")
+    commands.add_parser("check", help="refresh AUR updates")
     commands.add_parser("pacnew", help="interactively diff and merge .pacnew files")
     args = parser.parse_args()
 
@@ -463,7 +415,7 @@ def main():
         status = build_status()
         print(json.dumps(asdict(status)) if args.json else summary(status))
     elif args.command == "check":
-        check()
+        refresh_aur()
     elif args.command == "pacnew":
         try:
             review_pacnew()

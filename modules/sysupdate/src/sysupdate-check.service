@@ -1,5 +1,5 @@
 [Unit]
-Description=Check for AUR updates and notify on system update status
+Description=Check for AUR updates
 
 [Service]
 Type=oneshot
