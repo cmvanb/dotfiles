@@ -21,9 +21,10 @@ chromium::install () {
     fs::ensure_directory "$XDG_DATA_HOME/icons/hicolor/64x64/apps"
     fs::force_link "$src/netflix.png" "$XDG_DATA_HOME/icons/hicolor/64x64/apps/netflix.png"
 
+    # Packaged rasters win icon lookups by name, so the desktop entry names a distinct icon.
     fs::ensure_directory "$XDG_DATA_HOME/icons/hicolor/scalable/apps"
-    fs::force_link "$src/icons/chromium-browser.svg" "$XDG_DATA_HOME/icons/hicolor/scalable/apps/chromium.svg"
-    fs::force_link "$src/icons/chromium-browser.svg" "$XDG_DATA_HOME/icons/hicolor/scalable/apps/chromium-browser.svg"
+    fs::force_link "$src/icons/chromium-chrome.svg" "$XDG_DATA_HOME/icons/hicolor/scalable/apps/chromium-chrome.svg"
+    gtk-update-icon-cache -q -f -t "$XDG_DATA_HOME/icons/hicolor"
 
     # The desktop entries select this theme through GTK_THEME. It extends the
     # carbon-gtk alias, so it follows `theme switch` on the next launch.
@@ -52,8 +53,8 @@ chromium::uninstall () {
     fs::remove "$XDG_DATA_HOME/applications/chromium.desktop"
     fs::remove "$XDG_DATA_HOME/applications/netflix.desktop"
     fs::remove "$XDG_DATA_HOME/icons/hicolor/64x64/apps/netflix.png"
-    fs::remove "$XDG_DATA_HOME/icons/hicolor/scalable/apps/chromium.svg"
-    fs::remove "$XDG_DATA_HOME/icons/hicolor/scalable/apps/chromium-browser.svg"
+    fs::remove "$XDG_DATA_HOME/icons/hicolor/scalable/apps/chromium-chrome.svg"
+    gtk-update-icon-cache -q -f -t "$XDG_DATA_HOME/icons/hicolor"
     fs::remove "$XDG_CONFIG_HOME/chromium/External Extensions"
     fs::remove "$XDG_DATA_HOME/themes/carbon-chromium-gtk"
     fs::remove "$XDG_DATA_HOME/fonts/nimbus-sans-chromium"

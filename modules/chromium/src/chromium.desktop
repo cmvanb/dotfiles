@@ -4,7 +4,7 @@ GenericName=Web Browser
 Exec=env GTK_THEME=carbon-chromium-gtk /usr/bin/chromium --ozone-platform=wayland --gtk-version=4 %U
 StartupNotify=true
 Terminal=false
-Icon=chromium-browser
+Icon=chromium-chrome
 Type=Application
 Categories=Network;WebBrowser;
 MimeType=x-scheme-handler/http;x-scheme-handler/https;
