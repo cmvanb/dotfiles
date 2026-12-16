@@ -1,0 +1,6 @@
+# Sourced by Arch's /usr/bin/pinentry before it picks a backend.
+# Graphical sessions get pinentry-rs. Terminals keep the stock curses and tty backends.
+
+if [[ -n $WAYLAND_DISPLAY || -n $DISPLAY ]] && command -v pinentry-rs > /dev/null; then
+    exec pinentry-rs "$@"
+fi
