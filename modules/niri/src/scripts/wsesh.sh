@@ -76,8 +76,8 @@ spawn_entry() {
     # Fields are unit-separator (\x1f) delimited, not tab: bash's `read`
     # collapses consecutive *tab* delimiters (it treats tab as IFS
     # whitespace), which would silently swallow empty fields.
-    local type workspace workspace_name cwd command floating title browser session exec_cmd desktop wait_for_network _focused
-    IFS=$'\x1f' read -r type workspace workspace_name cwd command floating title browser session exec_cmd desktop wait_for_network _focused
+    local type workspace workspace_name cwd command floating title browser session exec_cmd desktop wait_for_network _width _focused
+    IFS=$'\x1f' read -r type workspace workspace_name cwd command floating title browser session exec_cmd desktop wait_for_network _width _focused
 
     if [[ -n $workspace_name ]]; then
         if [[ -z $workspace ]]; then
@@ -193,6 +193,7 @@ wsesh_launch() {
         (.exec // ""),
         (.desktop // ""),
         (.wait_for_network // "" | tostring),
+        (.width // "" | tostring),
         (.focused // "" | tostring)
     ] | join("\u001f")' "$file"); then
         debug::error_notify "Failed to parse wsesh file: $file"
@@ -201,12 +202,16 @@ wsesh_launch() {
 
     local focus_id=""
     while IFS= read -r line; do
-        local before window_id
+        local before window_id head width focused
         before=$(window_ids)
+        focused=${line##*$'\x1f'}
+        head=${line%$'\x1f'*}
+        width=${head##*$'\x1f'}
 
         if spawn_entry <<< "$line"; then
             window_id=$(wait_for_window "$before") || continue
-            [[ ${line##*$'\x1f'} == "true" ]] && focus_id=$window_id
+            [[ -n $width ]] && niri msg action set-window-width --id "$window_id" "$width"
+            [[ $focused == "true" ]] && focus_id=$window_id
         fi
     done <<< "$entries"
 
