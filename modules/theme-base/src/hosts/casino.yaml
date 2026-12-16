@@ -12,3 +12,4 @@ fonts:
   font_size_terminal:     12.9
   font_size_bar:          16
   font_size_bar_tooltip:  14
+  zoom_level:             1.25
