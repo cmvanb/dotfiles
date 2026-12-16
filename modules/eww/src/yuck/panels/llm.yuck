@@ -24,7 +24,7 @@
     (box :visible {claude.ok} :orientation "v" :space-evenly false :spacing 12
       (meter :label "Session (5 hours)" :value {claude.session}
              :class {claude.session >= 90 ? "critical" : claude.session >= 70 ? "heavy" : claude.session >= 50 ? "medium" : ""}
-             :detail "${claude.session}% · resets in ${claude.session_reset}")
+             :detail "${claude.session}%${claude.session_reset != '' ? ' · resets in ' + claude.session_reset : ''}")
       (meter :label "Week (7 days)" :value {claude.week}
              :class {claude.week >= 90 ? "critical" : claude.week >= 70 ? "heavy" : claude.week >= 50 ? "medium" : ""}
              :detail "${claude.week}% · resets in ${claude.week_reset}")
