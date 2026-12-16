@@ -7,5 +7,11 @@ session = "mail"
 wait_for_network = true
 
 [[entry]]
+type = "app"
+workspace = "comms"
+desktop = "teams-for-linux"
+width = "66.667%"
+
+[[entry]]
 type = "focus"
 workspace = "comms"
