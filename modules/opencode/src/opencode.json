@@ -23,6 +23,10 @@
         "type": "remote",
         "url": "https://mcp.figma.com/mcp",
       },
+      "linear": {
+        "type": "remote",
+        "url": "https://mcp.linear.app/mcp",
+      },
     },
   },
   "permission": {
