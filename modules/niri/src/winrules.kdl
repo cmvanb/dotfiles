@@ -79,6 +79,7 @@ window-rule {
     match app-id=r#".*floating"#
     match app-id=r#"^gcr-prompter$"#
     match app-id=r#"^imv$"#
+    match app-id=r#"^imvr$"#
     match app-id=r#"^org\.gnome\.seahorse\.Application$"#
     match app-id=r#"^com\.transmissionbt\.transmission.*"#
     match app-id=r#"^transmission-gtk$"#

@@ -129,6 +129,7 @@ riverctl rule-add -app-id 'com.mitchellh.ghostty*' ssd
 riverctl rule-add -app-id gtk-pipe-viewer ssd
 riverctl rule-add -app-id gimp ssd
 riverctl rule-add -app-id imv ssd
+riverctl rule-add -app-id imvr ssd
 riverctl rule-add -app-id marker ssd
 riverctl rule-add -app-id org.gnome.Nautilus ssd
 riverctl rule-add -app-id nm-connection-editor ssd
