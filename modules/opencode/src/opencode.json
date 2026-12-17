@@ -33,7 +33,7 @@
       "~/.gnupg/**": "deny",
       "~/.aws/**": "deny",
       "~/.config/gcloud/**": "deny",
-      "~/.config/opencode/skills/**": "allow",
+      "~/.config/opencode/**": "allow",
       "~/.local/share/cargo/**": "allow",
       "~/.local/share/keyrings/**": "deny",
       "~/.local/share/opencode/auth.json": "deny",
