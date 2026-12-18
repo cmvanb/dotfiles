@@ -8,7 +8,7 @@ fonts:
 
   # Faces
   font_mono:         "Nordwand Mono"
-  font_sans:         "Nimbus Sans"
+  font_sans:         "Inter"
   font_serif:        "Noto Serif"
 
   # Sizes

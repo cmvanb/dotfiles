@@ -43,7 +43,7 @@ All theme color, font, and cursor values are pre-loaded and available as plain v
 
 ```
 primary_8       →  "1e49a1"   (6-digit hex, no prefix)
-font_sans       →  "Nimbus Sans"
+font_sans       →  "Inter"
 cursor_size     →  "32"
 scheme_variant  →  "dark"     (or "light")
 scheme_name     →  "carbon-dark"
