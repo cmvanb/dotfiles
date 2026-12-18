@@ -3,6 +3,9 @@ __pycache__
 **/build
 **/*.egg-info
 
+# node
+node_modules/
+
 # direnv
 .envrc
 
