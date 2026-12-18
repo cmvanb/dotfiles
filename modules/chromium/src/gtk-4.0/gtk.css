@@ -1,16 +1,6 @@
 @import url("../../carbon-gtk/gtk-4.0/gtk.css");
 
 /*
- Chromium takes its UI font from an unparented label. Nimbus Sans Chromium is
- Nimbus Sans with vertical metrics that Chromium centers. 14px matches the
- fixed omnibox font size.
-*/
-label {
-  font-family: "Nimbus Sans Chromium";
-  font-size: 15.5px;
-}
-
-/*
  Chromium paints the tab strip with the menubar background when it uses the
  system title bar. Tab contents are centered on the strip, not on the tab
  shape below its top padding, so matching the strip to the active tab makes

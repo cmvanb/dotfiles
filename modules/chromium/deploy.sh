@@ -33,9 +33,6 @@ chromium::install () {
     fs::force_link "$src/gtk-4.0/gtk.css" "$theme_dest/gtk-4.0/gtk.css"
     fs::force_link "$XDG_DATA_HOME/themes/carbon-gtk/gtk-3.0" "$theme_dest/gtk-3.0"
 
-    "$src/generate-ui-font.py" "$XDG_DATA_HOME/fonts/nimbus-sans-chromium"
-    fc-cache "$XDG_DATA_HOME/fonts/nimbus-sans-chromium"
-
     fs::force_link "$src/chromium-flags.conf" "$XDG_CONFIG_HOME/chromium-flags.conf"
 
     fs::ensure_directory "$XDG_CONFIG_HOME/chromium"
@@ -57,8 +54,6 @@ chromium::uninstall () {
     gtk-update-icon-cache -q -f -t "$XDG_DATA_HOME/icons/hicolor"
     fs::remove "$XDG_CONFIG_HOME/chromium/External Extensions"
     fs::remove "$XDG_DATA_HOME/themes/carbon-chromium-gtk"
-    fs::remove "$XDG_DATA_HOME/fonts/nimbus-sans-chromium"
-    fc-cache
     fs::remove "$XDG_CONFIG_HOME/chromium-flags.conf"
 
     "$base_dir/modules/chromium/src/seed-default-zoom.py" "$XDG_CONFIG_HOME/chromium/Default" \
