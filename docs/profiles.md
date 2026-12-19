@@ -67,8 +67,8 @@ modules.enable=swayosd
 profile.extends=workstation sway niri
 profile.wm=niri
 
-modules.install=
-modules.enable=
+modules.install=hyperx-watch
+modules.enable=hyperx-watch
 ```
 
 ## Implementation
