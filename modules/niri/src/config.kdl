@@ -114,10 +114,11 @@ layer-rule {
 //------------------------------------------------------------------------------
 
 include optional=true "outputs.kdl"
-include optional=true "layout.kdl"
 include "workspaces.kdl"
 include "theme.kdl"
 include "winrules.kdl"
+// After winrules.kdl so per-host window rules take precedence.
+include optional=true "layout.kdl"
 include "keymaps.kdl"
 include optional=true "dictation.kdl"
 
