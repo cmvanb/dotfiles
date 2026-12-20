@@ -12,3 +12,10 @@ layout {
 
     default-column-width { proportion 0.5; }
 }
+
+window-rule {
+    match app-id=r#"^org\.qutebrowser\.qutebrowser$"#
+    match app-id=r#"^chromium$"#
+
+    default-column-width { proportion 1.0; }
+}
