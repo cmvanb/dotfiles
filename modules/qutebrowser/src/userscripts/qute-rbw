@@ -38,6 +38,26 @@ notify() {
     notify-send "$(basename "$0")" "$*"
 }
 
+# JS helper prepended to injected snippets. Like querySelector, but also
+# descends into open shadow roots, which document.querySelector cannot see.
+# Web component apps (e.g. Migadu's Lit-based webmail) render their login
+# inputs inside nested shadow roots.
+DEEP_QUERY_JS=$(tr -d '\n' <<'ENDOFJS'
+function deepQuery(root, sel){
+    var el = root.querySelector(sel);
+    if (el) return el;
+    var nodes = root.querySelectorAll('*');
+    for (var i = 0; i < nodes.length; i++) {
+        if (nodes[i].shadowRoot) {
+            el = deepQuery(nodes[i].shadowRoot, sel);
+            if (el) return el;
+        }
+    }
+    return null;
+}
+ENDOFJS
+)
+
 # Fill a form field using jseval, trying each CSS selector in order and
 # using the first match. A comma-joined CSS selector list is matched in
 # document order, not selector priority, so sites with an unrelated text
@@ -58,7 +78,7 @@ fill_field() {
 
     local finder="" sel
     for sel in "${selectors[@]}"; do
-        finder+="document.querySelector('${sel}') || "
+        finder+="deepQuery(document, '${sel}') || "
     done
     finder+="null"
 
@@ -67,6 +87,7 @@ fill_field() {
     local js
     js=$(tr -d '\n' <<ENDOFJS
     (function(){
+        ${DEEP_QUERY_JS}
         var el = ${finder};
         if (!el) return;
         var val = decodeURIComponent('${encoded}');
@@ -82,16 +103,17 @@ ENDOFJS
 
 # Click the login/submit/continue button for the form we just filled.
 # Scopes the search to the form containing the password (or username) field,
-# falling back to the whole document. The click is delayed so JS frameworks
-# can process the input events fired by fill_field first.
+# falling back to the field's document or shadow root. The click is delayed
+# so JS frameworks can process the input events fired by fill_field first.
 submit_form() {
     local js
     js=$(tr -d '\n' <<ENDOFJS
     setTimeout(function(){
-        var field = document.querySelector('${PASSWORD_SELECTOR}')
-                 || document.querySelector('${USERNAME_SELECTOR}');
+        ${DEEP_QUERY_JS}
+        var field = deepQuery(document, '${PASSWORD_SELECTOR}')
+                 || deepQuery(document, '${USERNAME_SELECTOR}');
         if (!field) return;
-        var scope = field.form || document;
+        var scope = field.form || field.getRootNode();
         var btn = scope.querySelector('button[type=submit], input[type=submit]');
         if (!btn) {
             var re = /log ?in|sign ?in|submit|continue|next/i;
