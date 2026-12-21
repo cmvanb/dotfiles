@@ -7,7 +7,7 @@
 #        wm.sh output-events                   # one line per output change
 #        wm.sh focus-events                    # one line per window focus change
 #        wm.sh focus-workspace <output> <ref>  # focus a workspace from the bar
-#        wm.sh open-pavucontrol                # open the audio mixer
+#        wm.sh open-darkfader                  # open the audio mixer
 #
 # The backend is niri when NIRI_SOCKET is set, else sway.
 #-------------------------------------------------------------------------------
@@ -72,11 +72,11 @@ niri::focus-workspace() {
     niri msg action focus-workspace "$2"
 }
 
-sway::open-pavucontrol() { exec "$config_dir/sway/scripts/open-pavucontrol.sh"; }
-niri::open-pavucontrol() { exec "$config_dir/niri/scripts/open-pavucontrol.sh"; }
+sway::open-darkfader() { exec "$config_dir/sway/scripts/open-darkfader.sh"; }
+niri::open-darkfader() { exec "$config_dir/niri/scripts/open-darkfader.sh"; }
 
 case ${1:-} in
-    listen | outputs | output-events | focus-events | open-pavucontrol)
+    listen | outputs | output-events | focus-events | open-darkfader)
         "$wm::$1"
         ;;
 
@@ -86,7 +86,7 @@ case ${1:-} in
         ;;
 
     *)
-        echo "Usage: $(basename "$0") listen | outputs | output-events | focus-events | focus-workspace <output> <ref> | open-pavucontrol" >&2
+        echo "Usage: $(basename "$0") listen | outputs | output-events | focus-events | focus-workspace <output> <ref> | open-darkfader" >&2
         exit 1
         ;;
 esac

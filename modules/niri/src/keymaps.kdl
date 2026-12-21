@@ -50,7 +50,7 @@ binds {
     Mod+M { spawn "spawn-terminal.sh" "--command" "btop"; }
 
     // Volume control
-    Mod+V { spawn-sh "$XDG_CONFIG_HOME/niri/scripts/open-pavucontrol.sh"; }
+    Mod+V { spawn-sh "$XDG_CONFIG_HOME/niri/scripts/open-darkfader.sh"; }
 
     // Toggle the eww bar
     Mod+R { spawn "eww-bar.sh" "toggle"; }

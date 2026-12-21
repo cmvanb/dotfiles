@@ -49,7 +49,7 @@
         "format": "{icon}   {volume}%",
         "format-muted": "󰝟   {volume}%",
         "format-icons": ["󰕿", "󰖀", "󰕾"],
-        "on-click": "pavucontrol",
+        "on-click": "darkfader",
         "on-click-right": "wpctl set-mute 167 toggle"
     },
 

@@ -27,7 +27,7 @@ window-rule {
 
 window-rule {
     match app-id=r#"^spotify$"#
-    match app-id=r#"^org\.pulseaudio\.pavucontrol$"#
+    match app-id=r#"^darkfader$"#
 
     open-on-workspace "audio"
 }

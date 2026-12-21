@@ -105,7 +105,7 @@
         "format": "{icon}  {volume}%",
         "format-muted": "󰝟  {volume}%",
         "format-icons": ["󰕿", "󰖀", "󰕾"],
-        "on-click": "${XDG_CONFIG_HOME}/sway/scripts/open-pavucontrol.sh",
+        "on-click": "${XDG_CONFIG_HOME}/sway/scripts/open-darkfader.sh",
         "on-click-right": "wpctl set-mute 167 toggle"
     },
     "custom/claude": {
