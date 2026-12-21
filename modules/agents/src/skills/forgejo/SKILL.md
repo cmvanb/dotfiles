@@ -36,8 +36,7 @@ Format PR descriptions and comments with the `platform-markdown` skill.
 Always pass `--body` or `--body-file <file>` to `fj pr create`,
 `fj pr comment`, and `fj issue create`, because omitting both opens an
 editor.
-Write temporary body files under `/tmp/opencode` and remove them after
-use.
+Write temporary body files under `/tmp/opencode`.
 
 Prefix the PR title with `WIP: ` to mark a pull request as a draft.
 
