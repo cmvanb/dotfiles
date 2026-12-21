@@ -100,7 +100,7 @@ Special values include `con_id=__focused__`, `app_id=__focused__`, and `urgent=l
 
 ```bash
 swaymsg floating toggle                                 # focused window
-swaymsg '[app_id="pavucontrol"] floating enable'
+swaymsg '[app_id="darkfader"] floating enable'
 swaymsg floating disable                                # send back to tiling
 ```
 
