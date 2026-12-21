@@ -12,7 +12,7 @@ source "$XDG_OPT_HOME/shell-utils/fs.sh"
 # shellcheck disable=SC1091
 source "$XDG_OPT_HOME/shell-utils/name-formatting.sh"
 
-if [[ ! -e "$1" ]]; then
+if [[ ! -e "$1" && ! -L "$1" ]]; then
     debug::error "File or directory \`$1\` does not exist."
     exit 1
 fi
