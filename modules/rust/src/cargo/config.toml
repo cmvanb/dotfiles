@@ -1,3 +1,6 @@
 # Share compiled dependencies across checkouts and worktrees.
 [build]
 rustc-wrapper = "sccache"
+# Cap parallel rustc/linker processes. Concurrent worktree builds otherwise
+# saturate disk I/O and stall the desktop.
+jobs = 8
