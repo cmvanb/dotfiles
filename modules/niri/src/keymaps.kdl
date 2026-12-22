@@ -94,6 +94,7 @@ binds {
 
     // Toggle window fullscreen
     Mod+Alt+F { fullscreen-window; }
+    F11 { fullscreen-window; }
 
     // Close window
     Mod+W { close-window; }
