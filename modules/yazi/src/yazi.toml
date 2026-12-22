@@ -8,11 +8,21 @@ ratio = [1, 2, 3]
 sort_by = "natural"
 sort_dir_first = true
 
-# Default xdg-open play starts a new mpv that unloads the file at EOF.
+# Play with mpv, which unloads the file at EOF. Page media info through view.
+# The open rule below drops the default reveal opener, whose "Reveal" and
+# "Show EXIF" entries are useless here.
 [opener]
 play = [
     { run = "yazi-mpv %s", desc = "Play", for = "unix", orphan = true },
-    { run = "mediainfo %s1; echo 'Press enter to exit'; read _", desc = "Show media info", for = "unix", block = true },
+    { run = "mediainfo %s1 | view", desc = "Show media info", for = "unix", block = true },
+]
+tenacity = [
+    { run = "tenacity %s", desc = "Edit with Tenacity", for = "unix", orphan = true },
+]
+
+[open]
+prepend_rules = [
+    { mime = "{audio,video}/*", use = [ "play", "tenacity" ] },
 ]
 
 [plugin]
