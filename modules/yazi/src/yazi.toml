@@ -8,6 +8,13 @@ ratio = [1, 2, 3]
 sort_by = "natural"
 sort_dir_first = true
 
+# Default xdg-open play starts a new mpv that unloads the file at EOF.
+[opener]
+play = [
+    { run = "yazi-mpv %s", desc = "Play", for = "unix", orphan = true },
+    { run = "mediainfo %s1; echo 'Press enter to exit'; read _", desc = "Show media info", for = "unix", block = true },
+]
+
 [plugin]
 prepend_previewers = [
     { mime = "application/x-tar", run = "ouch" },
