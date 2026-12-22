@@ -9,8 +9,8 @@ sort_by = "natural"
 sort_dir_first = true
 
 # Play with mpv, which unloads the file at EOF. Page media info through view.
-# The open rule below drops the default reveal opener, whose "Reveal" and
-# "Show EXIF" entries are useless here.
+# Disable the default reveal opener: its "Reveal" entry duplicates yazi through
+# the inode/directory association, and its "Show EXIF" entry needs exiftool.
 [opener]
 play = [
     { run = "yazi-mpv %s", desc = "Play", for = "unix", orphan = true },
@@ -19,8 +19,10 @@ play = [
 tenacity = [
     { run = "tenacity %s", desc = "Edit with Tenacity", for = "unix", orphan = true },
 ]
+reveal = []
 
 [open]
+# The default media rule uses "play"; add Tenacity to the same list.
 prepend_rules = [
     { mime = "{audio,video}/*", use = [ "play", "tenacity" ] },
 ]
