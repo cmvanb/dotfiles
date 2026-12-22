@@ -30,6 +30,9 @@ yazi::install () {
 
     fs::ensure_directory "$XDG_DATA_HOME/applications"
     fs::force_link "$src/yazi-open.desktop" "$XDG_DATA_HOME/applications/yazi-open.desktop"
+
+    fs::ensure_directory "$XDG_BIN_HOME"
+    fs::force_link "$src/yazi-mpv.py" "$XDG_BIN_HOME/yazi-mpv"
 }
 
 yazi::uninstall () {
@@ -37,4 +40,5 @@ yazi::uninstall () {
 
     fs::remove "$XDG_CONFIG_HOME/yazi"
     fs::remove "$XDG_DATA_HOME/applications/yazi-open.desktop"
+    fs::remove "$XDG_BIN_HOME/yazi-mpv"
 }
