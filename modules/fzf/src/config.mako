@@ -5,21 +5,22 @@
 # Edit the template, not this generated file.
 #
 # The palette mirrors the menu roles used by fuzzel, wofi, btop, zathura and
-# the Neovim float menus: canvas surface, menu_selection_bg/fg for the
+# the Neovim float menus: transparent surface, menu_selection_bg/fg for the
 # current line, menu_match_fg for matches.
 #-------------------------------------------------------------------------------
 
 --color=${'light' if scheme_variant == 'light' else 'dark'}
 
-# Surfaces: the terminal canvas, not a raised primary panel
---color=bg:${color_hash('canvas')}
---color=list-bg:${color_hash('canvas')}
---color=preview-bg:${color_hash('canvas')}
---color=input-bg:${color_hash('canvas')}
---color=header-bg:${color_hash('canvas')}
---color=footer-bg:${color_hash('canvas')}
---color=alt-bg:${color_hash('canvas')}
---color=alt-gutter:${color_hash('canvas')}
+# Surfaces: transparent, so the terminal background and its opacity show
+# through, matching Neovim and OpenCode.
+--color=bg:-1
+--color=list-bg:-1
+--color=preview-bg:-1
+--color=input-bg:-1
+--color=header-bg:-1
+--color=footer-bg:-1
+--color=alt-bg:-1
+--color=alt-gutter:-1
 
 # Text
 --color=fg:${color_hash('system_text')}
