@@ -9,6 +9,8 @@ description: Apply git conventions for commits and version control.
 
 - Never commit without the user's explicit permission.
 - Never ask to commit.
+- Once the user instructs a commit, the permission holds for the rest of
+  the session: commit each further completed change without instruction.
 
 ## When to Push
 
