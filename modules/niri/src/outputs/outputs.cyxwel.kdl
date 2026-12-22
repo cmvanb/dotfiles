@@ -10,7 +10,7 @@ output "HDMI-A-6" {
     position x=-1200 y=0
 }
 
-output "Iiyama North America PL2790QS 1178024901361" {
+output "iiyama Corporation PL2790QS 1178024901361" {
     mode "2560x1440@239.950"
     scale 1.1428571
     position x=0 y=0
