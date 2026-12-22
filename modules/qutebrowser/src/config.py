@@ -42,6 +42,9 @@ c.content.blocking.method = 'both'
 c.content.headers.do_not_track = True
 c.content.javascript.enabled = False
 config.set('content.javascript.enabled', True, 'file:///*')
+# DuckDuckGo redirects to its no-JS variant (html.duckduckgo.com) when scripting
+# is off for the origin, which downgrades every search.
+config.set('content.javascript.enabled', True, '*://*.duckduckgo.com/*')
 # Possible values are True/False/'ask'.
 # NOTE: Some websites hide functionality if this is set to False (e.g. Slack).
 c.content.notifications.enabled = False
