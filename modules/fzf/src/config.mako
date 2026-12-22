@@ -5,15 +5,24 @@
 # Edit the template, not this generated file.
 #
 # The palette mirrors the menu roles used by fuzzel, wofi, btop, zathura and
-# the Neovim float menus: primary_1 surface, menu_selection_bg/fg for the
+# the Neovim float menus: canvas surface, menu_selection_bg/fg for the
 # current line, menu_match_fg for matches.
 #-------------------------------------------------------------------------------
 
 --color=${'light' if scheme_variant == 'light' else 'dark'}
 
+# Surfaces: the terminal canvas, not a raised primary panel
+--color=bg:${color_hash('canvas')}
+--color=list-bg:${color_hash('canvas')}
+--color=preview-bg:${color_hash('canvas')}
+--color=input-bg:${color_hash('canvas')}
+--color=header-bg:${color_hash('canvas')}
+--color=footer-bg:${color_hash('canvas')}
+--color=alt-bg:${color_hash('canvas')}
+--color=alt-gutter:${color_hash('canvas')}
+
 # Text
 --color=fg:${color_hash('system_text')}
---color=bg:${color_hash('primary_1')}
 --color=query:${color_hash('system_text')}
 --color=ghost:${color_hash('text_6')}
 --color=disabled:${color_hash('text_7')}
@@ -34,14 +43,12 @@
 
 # Selected items (multi-select)
 --color=list-fg:${color_hash('system_text')}
---color=list-bg:${color_hash('primary_1')}
 --color=selected-fg:${color_hash('menu_selection_fg')}
 --color=selected-bg:${color_hash('menu_selection_bg')}
 --color=selected-hl:${color_hash('menu_selection_fg')}:bold
 
 # Preview
 --color=preview-fg:${color_hash('system_text')}
---color=preview-bg:${color_hash('primary_0')}
 
 # Lines: borders carry the frame, separators stay faint
 --color=border:${color_hash('primary_8')}
@@ -58,10 +65,6 @@
 --color=list-label:${color_hash('text_10')}
 --color=preview-label:${color_hash('text_10')}
 --color=input-label:${color_hash('text_10')}
-
-# Keep rows uniform: no alternating stripe
---color=alt-bg:${color_hash('primary_1')}
---color=alt-gutter:${color_hash('primary_1')}
 
 # UI
 --border=rounded
