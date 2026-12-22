@@ -16,10 +16,14 @@ xdg-mimetype-associations::install () {
 
     fs::ensure_directory "$XDG_CONFIG_HOME"
     fs::force_link "$src/mimeapps.list" "$XDG_CONFIG_HOME/mimeapps.list"
+
+    fs::ensure_directory "$XDG_DATA_HOME/applications"
+    fs::force_link "$src/url-dissociate.desktop" "$XDG_DATA_HOME/applications/url-dissociate.desktop"
 }
 
 xdg-mimetype-associations::uninstall () {
     echo "└> Uninstalling xdg-mimetype-associations configuration."
 
     fs::remove "$XDG_CONFIG_HOME/mimeapps.list"
+    fs::remove "$XDG_DATA_HOME/applications/url-dissociate.desktop"
 }

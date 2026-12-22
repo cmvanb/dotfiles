@@ -1,6 +1,7 @@
 [Default Applications]
 inode/directory=yazi-open.desktop
 application/pdf=org.pwmt.zathura.desktop
+application/x-mswinurl=url-dissociate.desktop
 application/x-terminal-emulator=com.mitchellh.ghostty.desktop
 image/bmp=imvr.desktop
 image/gif=imvr.desktop

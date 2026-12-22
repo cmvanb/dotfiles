@@ -1,0 +1,8 @@
+[Desktop Entry]
+# Dissociate Windows Internet Shortcut (.url) files.
+# xdg-open runs `true` instead of falling back to a browser or editor.
+Type=Application
+Name=none
+Exec=true %u
+NoDisplay=true
+MimeType=application/x-mswinurl;
