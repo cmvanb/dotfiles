@@ -161,6 +161,8 @@ In sway, `$mod+Shift+c` toggles the scheme.
 | bat, delta | `bat cache --build` |
 
 Other apps pick up the scheme on their next launch.
+fzf re-reads `$XDG_CONFIG_HOME/fzf/config` on every run, so it follows the
+switch without a signal.
 
 > [!NOTE]
 > Running GTK apps keep their theme until restarted.
