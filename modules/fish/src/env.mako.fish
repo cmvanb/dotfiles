@@ -28,3 +28,8 @@ set -x TERMINAL "ghostty"
 
 set -x EDITOR "nvim"
 
+# fzf reads its colors from the file the fzf module renders for the active scheme.
+if test -f $XDG_CONFIG_HOME/fzf/config
+    set -x FZF_DEFAULT_OPTS_FILE $XDG_CONFIG_HOME/fzf/config
+end
+

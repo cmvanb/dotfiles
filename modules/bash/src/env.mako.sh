@@ -29,3 +29,8 @@ export TERMINAL="ghostty"
 
 export EDITOR="nvim"
 
+# fzf reads its colors from the file the fzf module renders for the active scheme.
+if [ -f "$HOME/.config/fzf/config" ]; then
+    export FZF_DEFAULT_OPTS_FILE="$HOME/.config/fzf/config"
+fi
+
