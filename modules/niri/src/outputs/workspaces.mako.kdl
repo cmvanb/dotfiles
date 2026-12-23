@@ -7,7 +7,7 @@
 //------------------------------------------------------------------------------
 <%
     named_workspaces = ['home', 'comms', 'todo', 'vim', 'auth', 'system', 'config', 'dev', 'project', 'ssh', 'disc', 'audio']
-    primary = 'Iiyama North America PL2790QS 1178024901361'
+    primary = 'iiyama Corporation PL2790QS 1178024901361'
     # Named workspaces open on the primary output unless overridden per host.
     output_overrides = {'cyxwel': {'audio': 'DP-4', 'disc': 'DP-4'}}.get(DEPLOY_HOST, {})
 %>
