@@ -28,7 +28,10 @@
       (meter :label "Extra usage" :value {claude.extra}
              :detail "${claude.extra_used} / ${claude.extra_limit} ${claude.currency}")
       (box :visible {claude.login_left != ""}
-        (row :key "Login expires in" :value {claude.login_left})))))
+        (row :key "Login expires in" :value {claude.login_left})))
+    (box :halign "end"
+      (pill :text "Usage" :icon "web-browser-symbolic"
+            :onclick "scripts/popup.sh close; xdg-open https://claude.ai/settings/usage &"))))
 
 (defwidget openrouter-usage []
   (card
@@ -49,7 +52,10 @@
       (box :visible {!openrouter.has_activity} :orientation "v" :space-evenly false
         (row :key "Today" :value "$${openrouter.today}")
         (row :key "This week" :value "$${openrouter.week}")
-        (row :key "This month" :value "$${openrouter.month}")))))
+        (row :key "This month" :value "$${openrouter.month}")))
+    (box :halign "end"
+      (pill :text "Activity" :icon "web-browser-symbolic"
+            :onclick "scripts/popup.sh close; xdg-open https://openrouter.ai/activity &"))))
 
 (defwidget section-title [label detail]
   (box :class "section-title" :space-evenly false
