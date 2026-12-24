@@ -1,22 +1,15 @@
 # Workspace session for the Habits for Health (HfH) project.
 
 [[entry]]
+type = "terminal"
+workspace = "dev"
+cwd = "~/Code/habits-for-health"
+
+[[entry]]
 type = "browser"
 workspace = "dev"
 session = "omnia-hfh-cicd"
 width = "66.667%"
-
-[[entry]]
-type = "browser"
-workspace = "dev"
-session = "omnia-hfh-tickets"
-width = "66.667%"
-focused = true
-
-[[entry]]
-type = "terminal"
-workspace = "dev"
-cwd = "~/Code/habits-for-health"
 
 [[entry]]
 type = "terminal"
@@ -24,6 +17,13 @@ workspace = "dev"
 cwd = "~/Code/habits-for-health"
 command = "opencode"
 width = "45%"
+
+[[entry]]
+type = "browser"
+workspace = "dev"
+session = "omnia-hfh-tickets"
+width = "66.667%"
+focused = true
 
 [[entry]]
 type = "terminal"

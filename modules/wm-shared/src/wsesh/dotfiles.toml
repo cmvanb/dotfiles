@@ -1,13 +1,6 @@
 # Workspace session for the dotfiles.
 
 [[entry]]
-type = "browser"
-workspace = "config"
-session = "forges"
-width = "66.667%"
-wait_for_network = true
-
-[[entry]]
 type = "terminal"
 workspace = "config"
 cwd = "~/Code/dotfiles"
@@ -19,6 +12,13 @@ cwd = "~/Code/dotfiles"
 command = "opencode"
 width = "45%"
 focused = true
+
+[[entry]]
+type = "browser"
+workspace = "config"
+session = "forges"
+width = "66.667%"
+wait_for_network = true
 
 [[entry]]
 type = "terminal"
