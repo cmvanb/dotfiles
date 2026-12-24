@@ -3,7 +3,7 @@
   "plugins": [
     "@ex-machina/opencode-anthropic-auth@next"
   ],
-  "model": "anthropic/claude-opus-5-5",
+  "model": "anthropic/claude-opus-5-6",
   "providers": {
     "anthropic": {
       "models": {
