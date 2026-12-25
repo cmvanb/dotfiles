@@ -54,18 +54,22 @@ back_off() {
 refresh() {
     expiring || return 0
 
-    if ! tokens=$(jq -c --arg client_id "$client_id" '.claudeAiOauth | {
+    local status=0
+    tokens=$(jq -c --arg client_id "$client_id" '.claudeAiOauth | {
         grant_type: "refresh_token",
         refresh_token: .refreshToken,
         client_id: $client_id,
         scope: (.scopes | join(" "))
     }' "$creds" | curl -sS --fail-with-body --max-time 10 "$token_url" \
-        -A "$token_user_agent" -H "Content-Type: application/json" --data @- 2>&1); then
+        -A "$token_user_agent" -H "Content-Type: application/json" --data @- 2>&1) || status=$?
+    if (( status )); then
         echo "claude.sh: token refresh failed: $tokens" >&2
         if [[ $tokens == *'"invalid_grant"'* ]]; then
             mkdir -p "$runtime"
             refresh_token_hash >"$rejected"
-        else
+        # curl exits 22 on an HTTP error. Other failures, such as polling before
+        # the network is up after resume, never reached the rate limiter.
+        elif (( status == 22 )); then
             back_off
         fi
         return 0
