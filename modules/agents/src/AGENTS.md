@@ -28,6 +28,7 @@ Move detailed topics into `.agents/` files and index each one in `AGENTS.md`.
 
 Verify before concluding. Every claim about system state must be backed by direct and recent observation.
 Observe through read-only means only. A check that can change the system or run unknown code is an action.
+Scale verification to the cost of being wrong. Stop when reading settles the claim.
 Absence is a claim too. Search tools may skip symlinks and hidden files.
 
 Observations can expire between user session messages.
