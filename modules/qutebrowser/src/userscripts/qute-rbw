@@ -42,9 +42,14 @@ notify() {
 # descends into open shadow roots, which document.querySelector cannot see.
 # Web component apps (e.g. Migadu's Lit-based webmail) render their login
 # inputs inside nested shadow roots.
+# Only rendered elements match: sites (e.g. order.pizzadam.nl) keep hidden
+# checkout and registration forms in the DOM ahead of the login form.
 DEEP_QUERY_JS=$(tr -d '\n' <<'ENDOFJS'
+function isVisible(el){
+    return el.getClientRects().length > 0 && getComputedStyle(el).visibility === 'visible';
+}
 function deepQuery(root, sel){
-    var el = root.querySelector(sel);
+    var el = Array.prototype.find.call(root.querySelectorAll(sel), isVisible);
     if (el) return el;
     var nodes = root.querySelectorAll('*');
     for (var i = 0; i < nodes.length; i++) {
@@ -105,6 +110,8 @@ ENDOFJS
 # Scopes the search to the form containing the password (or username) field,
 # falling back to the field's document or shadow root. The click is delayed
 # so JS frameworks can process the input events fired by fill_field first.
+# A <button> without a type attribute submits its form by default. Clicking it
+# runs its onclick handler, which requestSubmit() bypasses.
 submit_form() {
     local js
     js=$(tr -d '\n' <<ENDOFJS
@@ -114,14 +121,15 @@ submit_form() {
                  || deepQuery(document, '${USERNAME_SELECTOR}');
         if (!field) return;
         var scope = field.form || field.getRootNode();
-        var btn = scope.querySelector('button[type=submit], input[type=submit]');
+        var btn = deepQuery(scope, 'button[type=submit], input[type=submit]');
         if (!btn) {
             var re = /log ?in|sign ?in|submit|continue|next/i;
             btn = Array.prototype.filter.call(
                 scope.querySelectorAll('button, input[type=button], [role=button]'),
-                function(b){ return re.test((b.innerText || b.value || '').trim()); }
+                function(b){ return isVisible(b) && re.test((b.innerText || b.value || '').trim()); }
             )[0];
         }
+        if (!btn && field.form) { btn = deepQuery(field.form, 'button:not([type])'); }
         if (btn) { btn.click(); }
         else if (field.form && field.form.requestSubmit) { field.form.requestSubmit(); }
     }, 200)
