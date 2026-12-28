@@ -118,6 +118,7 @@ c.url.searchengines = {
     'DEFAULT': 'https://google.com/search?q={}',
     'd': 'https://duckduckgo.com/?q={}',
     'g': 'https://google.com/search?q={}',
+    'i': 'https://duckduckgo.com/?q={}&iax=images&ia=images',
     'w': 'https://en.wikipedia.org/wiki/?search={}',
     'y': 'https://www.youtube.com/results?search_query={}',
 }
