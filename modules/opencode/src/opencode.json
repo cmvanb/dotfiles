@@ -27,6 +27,10 @@
         "type": "remote",
         "url": "https://mcp.linear.app/mcp",
       },
+      "elevenlabs": {
+        "type": "remote",
+        "url": "https://api.elevenlabs.io/v1/mcp",
+      },
     },
   },
   "permission": {
