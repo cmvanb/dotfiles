@@ -73,6 +73,7 @@ Before the first response, list the full filesystem path of every instruction fi
 ## Working Directory
 
 - Confine project writes to the current working directory.
+- Write shell paths relative to the working directory.
 - Store temporary artifacts only in an appropriate task-specific subdirectory of `/tmp`, and remove them when the task ends.
 - Get explicit approval from the user before attempting other writes outside of the CWD.
 
