@@ -18,6 +18,9 @@ hypridle::install () {
     fs::ensure_directory "$XDG_CONFIG_HOME/hypr"
     template::render_mako "$src/hypridle.mako.conf" "$XDG_CONFIG_HOME/hypr/hypridle.conf"
 
+    fs::ensure_directory "$XDG_BIN_HOME"
+    fs::force_link "$src/opencode-idle.sh" "$XDG_BIN_HOME/opencode-idle"
+
     if systemctl --user is-active --quiet hypridle; then
         echo "└> Restarting running hypridle daemon."
         systemctl --user restart hypridle
@@ -28,6 +31,7 @@ hypridle::uninstall () {
     echo "└> Uninstalling hypridle configuration."
 
     fs::remove "$XDG_CONFIG_HOME/hypr/hypridle.conf"
+    fs::remove "$XDG_BIN_HOME/opencode-idle"
 }
 
 hypridle::enable () {
