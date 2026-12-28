@@ -56,6 +56,17 @@
           }
         ]
       }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "mcp__elevenlabs__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "elevenlabs-preview"
+          }
+        ]
+      }
     ]
   },
   "enabledPlugins": {

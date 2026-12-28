@@ -10,6 +10,12 @@ source "$base_dir/lib/fs.sh"
 source "$base_dir/lib/template.sh"
 
 
+# Claude Code reads user MCP servers only from its state file, so register them through the CLI.
+claude-code::mcp() {
+    command -v claude &> /dev/null || return 0
+    CLAUDE_CONFIG_DIR="$XDG_CONFIG_HOME/claude" claude mcp "$@"
+}
+
 claude-code::install() {
     echo "└> Installing Claude Code configuration."
 
@@ -24,6 +30,9 @@ claude-code::install() {
 
     fs::ensure_directory "$XDG_CONFIG_HOME/claude/themes"
     template::render_mako "$src/themes/carbon.mako.json" "$XDG_CONFIG_HOME/claude/themes/carbon.json"
+
+    claude-code::mcp get elevenlabs &> /dev/null \
+        || claude-code::mcp add --scope user --transport http elevenlabs https://api.elevenlabs.io/v1/mcp
 }
 
 claude-code::uninstall() {
@@ -35,4 +44,6 @@ claude-code::uninstall() {
     fs::remove "$XDG_CONFIG_HOME/bash/conf.d/claude-code.sh"
     fs::remove "$XDG_CONFIG_HOME/fish/conf.d/claude-code.fish"
     fs::remove "$XDG_CONFIG_HOME/claude/themes"
+
+    claude-code::mcp remove --scope user elevenlabs &> /dev/null || true
 }
