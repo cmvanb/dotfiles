@@ -60,6 +60,11 @@ mods = 'Control'
 key = 'T'
 action = 'SpawnNewInstance'
 
+[[keyboard.bindings]]
+mods = 'Control'
+key = 'G'
+command = { program = 'env', args = ['TERMINAL=alacritty', 'spawn-terminal.sh', '--floating'] }
+
 #------------------------------ Clipboard
 # NOTE: Not working in less pager :(
 [[keyboard.bindings]]
