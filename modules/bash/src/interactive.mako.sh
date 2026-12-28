@@ -60,6 +60,10 @@ bind -x '"\C-e":"edit"'
 # Open file browser
 bind -x '"\C-f":"yzcd"'
 
+# Open floating terminal in current directory
+# NOTE: Terminal emulators that support custom commands bind this natively.
+bind -x '"\C-g": spawn-terminal.sh --floating --working-directory "$PWD"'
+
 # List all files
 bind -x '"\C-u":"clear; eza -al | view.sh"'
 

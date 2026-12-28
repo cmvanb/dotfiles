@@ -78,6 +78,10 @@ function fish_user_key_bindings
     # Open editor
     bind \ce 'edit; commandline -f repaint'
 
+    # Open floating terminal in current directory
+    # NOTE: Terminal emulators that support custom commands bind this natively.
+    bind \cg 'spawn-terminal.sh --floating --working-directory $PWD'
+
     # Open python interpreter
     bind \cr 'reset; python; commandline -f repaint'
 
