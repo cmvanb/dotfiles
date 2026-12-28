@@ -12,7 +12,7 @@ source "$base_dir/lib/fs.sh"
 hyprland::install () {
     echo "└> Installing hyprland configuration."
 
-    local src="$base_dir/modules/hyprland/src"
+    local src="$base_dir/extras/hyprland/src"
 
     fs::ensure_directory "$XDG_CONFIG_HOME/hypr"
 
@@ -42,7 +42,7 @@ hyprland::install () {
 hyprland::uninstall () {
     echo "└> Uninstalling hyprland configuration."
 
-    local src="$base_dir/modules/hyprland/src"
+    local src="$base_dir/extras/hyprland/src"
 
     rm -r "$XDG_CONFIG_HOME/hypr"
 
