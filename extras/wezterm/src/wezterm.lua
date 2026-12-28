@@ -116,6 +116,19 @@ return {
             mods = 'CTRL',
             action = wezterm.action.SpawnWindow,
         },
+        -- Spawn new floating terminal in current directory
+        {
+            key = 'g',
+            mods = 'CTRL',
+            action = wezterm.action_callback(function(_, pane)
+                local args = { 'env', 'TERMINAL=wezterm', 'spawn-terminal.sh', '--floating' }
+                local cwd = pane:get_current_working_dir()
+                if cwd then
+                    table.insert(args, '--working-directory=' .. cwd.file_path)
+                end
+                wezterm.background_child_process(args)
+            end),
+        },
         -- Clipboard
         {
             key = 'c',
