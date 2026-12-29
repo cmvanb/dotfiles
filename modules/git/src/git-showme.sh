@@ -4,8 +4,8 @@
 #
 # Usage: git showme [<git log options>] [<revision range>] [[--] <path>...]
 #
-# h / Left   Older commit.
-# l / Right  Newer commit.
+# h / Left   Newer commit.
+# l / Right  Older commit.
 #-------------------------------------------------------------------------------
 
 set -euo pipefail
@@ -22,5 +22,5 @@ fi
 COLUMNS="$(tput cols)" \
 LESSOPEN="|git show --color=always %s | $(git var GIT_PAGER)" \
     exec less --RAW-CONTROL-CHARS \
-        --lesskey-content='h next-file;\kl next-file;l prev-file;\kr prev-file' \
+        --lesskey-content='h prev-file;\kl prev-file;l next-file;\kr next-file' \
         "${commits[@]}"
