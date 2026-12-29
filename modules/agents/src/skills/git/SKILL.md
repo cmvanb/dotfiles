@@ -7,7 +7,12 @@ description: Apply git conventions for commits and version control.
 
 ## When to Commit
 
-- Never commit without the user's explicit permission.
+- When the user invokes this skill, commit all work without further
+  instruction.
+  Commit each completed change as soon as it is done.
+- When the user also invokes the `worktree` skill, commit inside the
+  worktree.
+- Otherwise, commit only with the user's explicit permission.
 - Never ask to commit.
 - Once the user instructs a commit, the permission holds for the rest of
   the session: commit each further completed change without instruction.
