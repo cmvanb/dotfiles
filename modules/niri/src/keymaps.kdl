@@ -14,7 +14,7 @@ binds {
     Mod+Shift+X { spawn "system-menu.sh"; }
 
     // Toggle between the dark and light color schemes
-    Mod+Shift+C { spawn "theme" "switch" "toggle"; }
+    Mod+Shift+F { spawn "theme" "switch" "toggle"; }
 
     // Reload niri configuration
     Mod+Shift+R { spawn-sh "$XDG_CONFIG_HOME/niri/scripts/reload.sh"; }
@@ -87,13 +87,13 @@ binds {
     Mod+Space { toggle-window-floating; }
 
     // Center window
-    Mod+C { center-window; }
+    Mod+Shift+C { center-window; }
 
     // Cycle column width, or window height on a portrait output
-    Mod+F { spawn-sh "$XDG_CONFIG_HOME/niri/scripts/cycle-preset-size.sh"; }
+    Mod+C { spawn-sh "$XDG_CONFIG_HOME/niri/scripts/cycle-preset-size.sh"; }
 
     // Toggle window fullscreen
-    Mod+Alt+F { fullscreen-window; }
+    Mod+F { fullscreen-window; }
     F11 { fullscreen-window; }
 
     // Close window
