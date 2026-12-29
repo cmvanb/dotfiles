@@ -32,13 +32,19 @@ window-rule {
     open-on-workspace "audio"
 }
 
+window-rule {
+    match app-id=r#"\.btop$"#
+
+    open-on-workspace "top"
+}
+
 // Borders
 //------------------------------------------------------------------------------
 
 window-rule {
     // GTK4 lacks xdg-decoration, so niri would draw the border as a solid
     // background that shows through Ghostty's background-opacity.
-    match app-id=r#"^com\.mitchellh\.ghostty(\.floating)?$"#
+    match app-id=r#"^com\.mitchellh\.ghostty(\.floating|\.btop)?$"#
 
     draw-border-with-background false
 }

@@ -47,7 +47,7 @@ binds {
     Mod+Shift+S { spawn-sh "$XDG_CONFIG_HOME/niri/scripts/wsesh.sh select"; }
 
     // Process manager
-    Mod+M { spawn "spawn-terminal.sh" "--command" "btop"; }
+    Mod+M { spawn-sh "$XDG_CONFIG_HOME/niri/scripts/open-btop.sh"; }
 
     // Volume control
     Mod+V { spawn-sh "$XDG_CONFIG_HOME/niri/scripts/open-darkfader.sh"; }
