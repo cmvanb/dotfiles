@@ -59,7 +59,7 @@
     ],
     "PostToolUse": [
       {
-        "matcher": "mcp__elevenlabs__.*",
+        "matcher": "mcp__elevenlabs__creative_show_flow_results",
         "hooks": [
           {
             "type": "command",
