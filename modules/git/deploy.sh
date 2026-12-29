@@ -19,6 +19,9 @@ git::install () {
 
     template::render_mako "$src/config.mako"  "$XDG_CONFIG_HOME/git/config"
     fs::force_link  "$src/ignore"       "$XDG_CONFIG_HOME/git/ignore"
+
+    fs::ensure_directory "$XDG_BIN_HOME"
+    fs::force_link  "$src/git-showme.sh" "$XDG_BIN_HOME/git-showme"
 }
 
 git::uninstall () {
@@ -26,4 +29,5 @@ git::uninstall () {
 
     fs::remove "$XDG_CONFIG_HOME/git/config"
     fs::remove "$XDG_CONFIG_HOME/git/ignore"
+    fs::remove "$XDG_BIN_HOME/git-showme"
 }
