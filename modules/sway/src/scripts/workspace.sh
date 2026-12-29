@@ -10,7 +10,7 @@ workspace_names_conf="${XDG_CONFIG_HOME:-$HOME/.config}/sway/outputs/workspaces.
 workspace_script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &> /dev/null && pwd)
 
 # Resolve a named workspace (e.g. "msg") to its "NUM:name" form (e.g.
-# "102:msg") by reading workspaces.conf (rendered from
+# "104:msg") by reading workspaces.conf (rendered from
 # workspaces.mako.conf's `named_workspaces` list), so callers don't have to
 # hardcode workspace numbers.
 #
