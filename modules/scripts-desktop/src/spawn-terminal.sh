@@ -19,6 +19,7 @@ debug::assert_dependency "$TERMINAL"
 # Parse arguments
 #-------------------------------------------------------------------------------
 
+class_suffix=""
 command=""
 cwd=""
 floating=false
@@ -27,6 +28,7 @@ title=""
 usage() {
     echo "$(basename "$0") [options]"
     echo "Options:"
+    echo "    -a, --class-suffix SUFFIX            Append .SUFFIX to the window class."
     echo "    -c, --command COMMAND                Command to execute in the terminal."
     echo "    -d, --working-directory DIRECTORY    Directory to start the terminal in."
     echo "    -f, --floating                       Open terminal in floating mode."
@@ -37,6 +39,19 @@ usage() {
 
 parse_long_options() {
     case "$1" in
+        --class-suffix=*)
+            class_suffix="${1#*=}"
+            ;;
+        --class-suffix)
+            if [ -n "$2" ]; then
+                class_suffix="$2"
+                return 2
+            else
+                debug::error "--class-suffix requires an argument"
+                usage
+            fi
+            ;;
+
         --command=*)
             command="${1#*=}"
             ;;
@@ -108,6 +123,18 @@ parse_short_options() {
         opt_string="${opt_string:1}"
 
         case "$opt" in
+            a)
+                if [ -n "$opt_string" ]; then
+                    class_suffix="$opt_string"
+                    return 0
+                elif [ $# -gt 0 ]; then
+                    class_suffix="$1"
+                    return 1
+                else
+                    debug::error "Option -a requires an argument"
+                    usage
+                fi
+                ;;
             c)
                 # -ovalue format
                 if [ -n "$opt_string" ]; then
@@ -192,11 +219,17 @@ done
 args=()
 terminal_cmd=()
 
+if [[ "$floating" = true && -z "$class_suffix" ]]; then
+    class_suffix="floating"
+fi
+
 if [[ $TERMINAL == "alacritty" ]]; then
     terminal_cmd=("alacritty")
 
+    if [[ -n "$class_suffix" ]]; then
+        args+=("--class=Alacritty.$class_suffix")
+    fi
     if [[ "$floating" = true ]]; then
-        args+=("--class=Alacritty.floating")
         args+=("-o window.dimensions.columns=120")
         args+=("-o window.dimensions.lines=32")
     fi
@@ -213,8 +246,8 @@ if [[ $TERMINAL == "alacritty" ]]; then
 elif [[ $TERMINAL == "ghostty" ]]; then
     terminal_cmd=("ghostty")
 
-    if [[ "$floating" = true ]]; then
-        args+=("--class=com.mitchellh.ghostty.floating")
+    if [[ -n "$class_suffix" ]]; then
+        args+=("--class=com.mitchellh.ghostty.$class_suffix")
     fi
     if [[ -n "$cwd" ]]; then
         args+=("--working-directory=$cwd")
@@ -229,8 +262,8 @@ elif [[ $TERMINAL == "ghostty" ]]; then
 elif [[ $TERMINAL == "wezterm" ]]; then
     terminal_cmd=("wezterm" "start")
 
-    if [[ "$floating" = true ]]; then
-        args+=("--class=org.wezfurlong.wezterm.floating")
+    if [[ -n "$class_suffix" ]]; then
+        args+=("--class=org.wezfurlong.wezterm.$class_suffix")
     fi
     if [[ -n "$cwd" ]]; then
         args+=("--cwd=$cwd")
