@@ -54,6 +54,8 @@ The `git` skill owns the commits and branches inside a pull request.
 - `Tests` holds one line per case: a plain English scenario and its
   outcome.
   Never write a pass count or a checklist.
+- When the change is visible in a user interface, show a screenshot of
+  each new or changed screen.
 - Never add attribution or generator footers.
 - Use precise and plain language:
   - Never narrate the process.
