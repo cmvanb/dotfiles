@@ -36,6 +36,17 @@ class IconResolver:
                 index.setdefault(wm_class.lower(), value)
         return index
 
+    def _lookup(self, key):
+        """Match the ID, its last segment, then its parents.
+
+        Parents cover suffixed classes such as `com.mitchellh.ghostty.floating`.
+        """
+        candidates = [key, key.rsplit('.', 1)[-1]]
+        while '.' in key:
+            key = key.rsplit('.', 1)[0]
+            candidates.append(key)
+        return next((self.index[c] for c in candidates if c in self.index), None)
+
     def resolve(self, app):
         if not app:
             return FALLBACK_ICON
@@ -45,11 +56,11 @@ class IconResolver:
             self.index = self._build_index()
 
         key = app.lower()
-        icon = self.index.get(key) or self.index.get(key.rsplit('.', 1)[-1])
+        icon = self._lookup(key)
         if icon is None:
             # The app may have been installed after the index was built.
             self.index = self._build_index()
-            icon = self.index.get(key) or self.index.get(key.rsplit('.', 1)[-1])
+            icon = self._lookup(key)
         if icon is None and self.theme.has_icon(key):
             icon = key
         if icon is None or (not icon.startswith('/') and not self.theme.has_icon(icon)):
