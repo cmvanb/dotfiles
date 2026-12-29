@@ -2,31 +2,31 @@
 
 [[entry]]
 type = "terminal"
-workspace = "dev"
+workspace = "work"
 cwd = "~/Code/habits-for-health"
 
 [[entry]]
 type = "browser"
-workspace = "dev"
+workspace = "work"
 session = "omnia-hfh-cicd"
 width = "66.667%"
 
 [[entry]]
 type = "terminal"
-workspace = "dev"
+workspace = "work"
 cwd = "~/Code/habits-for-health"
 command = "opencode"
 width = "45%"
 
 [[entry]]
 type = "browser"
-workspace = "dev"
+workspace = "work"
 session = "omnia-hfh-tickets"
 width = "66.667%"
 focused = true
 
 [[entry]]
 type = "terminal"
-workspace = "dev"
+workspace = "work"
 cwd = "~/Code/habits-for-health"
 command = "edit"

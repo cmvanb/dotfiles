@@ -9,7 +9,7 @@
 window-rule {
     match app-id=r#"^org\.gnome\.Geary$"#
 
-    open-on-workspace "comms"
+    open-on-workspace "msg"
 }
 
 window-rule {

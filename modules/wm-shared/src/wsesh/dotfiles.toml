@@ -2,12 +2,12 @@
 
 [[entry]]
 type = "terminal"
-workspace = "config"
+workspace = "dot"
 cwd = "~/Code/dotfiles"
 
 [[entry]]
 type = "terminal"
-workspace = "config"
+workspace = "dot"
 cwd = "~/Code/dotfiles"
 command = "opencode"
 width = "45%"
@@ -15,13 +15,13 @@ focused = true
 
 [[entry]]
 type = "browser"
-workspace = "config"
+workspace = "dot"
 session = "forges"
 width = "66.667%"
 wait_for_network = true
 
 [[entry]]
 type = "terminal"
-workspace = "config"
+workspace = "dot"
 cwd = "~/Code/dotfiles"
 command = "edit"
