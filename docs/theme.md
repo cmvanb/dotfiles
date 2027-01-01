@@ -87,7 +87,7 @@ delta, Claude Code `base`, qutebrowser dark mode, and the mermaid theme.
 
 | Role | Unit | Consumers |
 |---|---|---|
-| `font_size_terminal` | pt | ghostty, alacritty |
+| `font_size_terminal` | pt | ghostty, contour, alacritty |
 | `font_size_bar` | px | waybar, eww |
 | `font_size_bar_tooltip` | px | waybar |
 
@@ -156,6 +156,7 @@ In sway, `$mod+Shift+c` toggles the scheme.
 | pi | Watches its theme file |
 | waybar, eww, swaync, swayosd | Signal, reload command, or service restart |
 | ghostty | `SIGUSR2` |
+| contour | Watches its config file |
 | Neovim | `SIGUSR1`, replays every highlight |
 | qutebrowser | `:restart`, required by `preferred_color_scheme` |
 | bat, delta | `bat cache --build` |
