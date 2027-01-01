@@ -1,0 +1,203 @@
+#-------------------------------------------------------------------------------
+# Contour configuration file
+#-------------------------------------------------------------------------------
+
+# Behavior
+#-------------------------------------------------------------------------------
+
+# Picks up re-renders from `theme switch`.
+live_config: true
+gui_config_locked: true
+
+theme: ${scheme_variant}
+tab_bar_visibility: Multiple
+
+folding:
+    show_markers: false
+
+gutter:
+    exit_status: false
+    user_marks: false
+
+default_profile: main
+
+# Profile
+#-------------------------------------------------------------------------------
+
+profiles:
+    main:
+        show_title_bar: false
+        size_indicator_on_resize: false
+
+        screen_transition: classic
+        cursor_motion_animation_duration: 0
+
+        margins:
+            horizontal: 2
+            vertical: 0
+
+        history:
+            limit: 10000
+            hard_limit: 10000
+
+        scrollbar:
+            position: Hidden
+
+        sticky_header:
+            mode: never
+
+        status_line:
+            display: none
+
+        font:
+            size: ${font_size_terminal}
+            regular:
+                family: "${font_mono}"
+
+        cursor:
+            shape: block
+            blinking: false
+
+        background:
+            opacity: 0.84
+
+        hyperlink_decoration:
+            mode: hover
+
+        colors: carbon
+
+# Colors
+#-------------------------------------------------------------------------------
+
+color_schemes:
+    carbon:
+        default:
+            background: '${color_hash('terminal_bg')}'
+            foreground: '${color_hash('terminal_text')}'
+            bright_foreground: '${color_hash('terminal_text')}'
+            dimmed_foreground: '${color_hash('gray_8')}'
+
+        cursor:
+            default: '${color_hash('terminal_text')}'
+            text: '${color_hash('terminal_bg')}'
+
+        selection:
+            foreground: '${color_hash('selection_fg')}'
+            foreground_alpha: 1
+            background: '${color_hash('selection_bg')}'
+            background_alpha: 1
+
+        search_highlight:
+            foreground: '${color_hash('search_fg')}'
+            foreground_alpha: 1
+            background: '${color_hash('search_bg')}'
+            background_alpha: 1
+
+        search_highlight_focused:
+            foreground: '${color_hash('search_active_fg')}'
+            foreground_alpha: 1
+            background: '${color_hash('search_active_bg')}'
+            background_alpha: 1
+
+        hyperlink_decoration:
+            normal: '${color_hash('web_link')}'
+            hover: '${color_hash('web_link_hover')}'
+
+        normal:
+            black:   '${color_hash('ansi_black')}'
+            red:     '${color_hash('ansi_red')}'
+            green:   '${color_hash('ansi_green')}'
+            yellow:  '${color_hash('ansi_yellow')}'
+            blue:    '${color_hash('ansi_blue')}'
+            magenta: '${color_hash('ansi_magenta')}'
+            cyan:    '${color_hash('ansi_cyan')}'
+            white:   '${color_hash('ansi_white')}'
+
+        bright:
+            black:   '${color_hash('ansi_brblack')}'
+            red:     '${color_hash('ansi_brred')}'
+            green:   '${color_hash('ansi_brgreen')}'
+            yellow:  '${color_hash('ansi_bryellow')}'
+            blue:    '${color_hash('ansi_brblue')}'
+            magenta: '${color_hash('ansi_brmagenta')}'
+            cyan:    '${color_hash('ansi_brcyan')}'
+            white:   '${color_hash('ansi_brwhite')}'
+
+# Key bindings
+#
+# This list replaces the built-in one, so it restates the kept defaults.
+#-------------------------------------------------------------------------------
+
+input_mapping:
+    # Reload configuration
+    - { mods: [Control, Shift], key: 'R', action: ReloadConfig }
+
+    # Page scroll
+    - { mods: [Shift], key: 'PageDown', action: ScrollPageDown }
+    - { mods: [Shift], key: 'PageUp',   action: ScrollPageUp }
+    - { mods: [Shift], key: 'Home',     action: ScrollToTop }
+    - { mods: [Shift], key: 'End',      action: ScrollToBottom }
+
+    # New window
+    - { mods: [Control], key: 'T', action: NewTerminal }
+
+    # Clipboard: Ctrl+C passes through without a selection
+    - { mods: [Control], key: 'C', action: CopySelection,   mode: 'Select' }
+    - { mods: [Control], key: 'C', action: CancelSelection, mode: 'Select' }
+    - { mods: [Control], key: 'V', action: PasteClipboard }
+    - { mods: [],        key: 'Escape', action: CancelSelection, mode: 'Select' }
+
+    # Rebind Ctrl+C STTY interrupt
+    - { mods: [Control], key: 'X', action: SendChars, chars: "\x03" }
+
+    # Ctrl+I -> F16 passthrough
+    - { mods: [Control], key: 'I', action: SendChars, chars: "\x1b[1;2S" }
+
+    # Ctrl+M -> F17 passthrough
+    - { mods: [Control], key: 'M', action: SendChars, chars: "\x1b[15;2~" }
+
+    # Ctrl+Backspace -> F18 passthrough
+    - { mods: [Control], key: 'Backspace', action: SendChars, chars: "\x1b[17;2~" }
+
+    # Ctrl+Period -> F19 passthrough
+    - { mods: [Control], key: 'PERIOD', action: SendChars, chars: "\x1b[18;2~" }
+
+    # Ctrl+Tab passthrough (NVIM can correctly interpret this, no function key hack)
+    - { mods: [Control], key: 'Tab', action: SendChars, chars: "\x1b[9;5u" }
+
+    # Ctrl+Semicolon -> F20 passthrough
+    - { mods: [Control], key: 'SEMICOLON', action: SendChars, chars: "\x1b[19;2~" }
+
+    # New splits
+    - { mods: [Control, Shift], key: 'N', action: SplitVertical }
+    - { mods: [Control, Shift], key: 'P', action: SplitHorizontal }
+
+    # Focus splits
+    - { mods: [Control, Shift], key: 'H', action: FocusPaneLeft }
+    - { mods: [Control, Shift], key: 'L', action: FocusPaneRight }
+    - { mods: [Control, Shift], key: 'J', action: FocusPaneDown }
+    - { mods: [Control, Shift], key: 'K', action: FocusPaneUp }
+
+    # Close split/tab/window
+    - { mods: [Control, Shift], key: 'W', action: ClosePane }
+
+    # Tabs
+    - { mods: [Control, Shift], key: 'T', action: CreateNewTab }
+
+    # Font size
+    - { mods: [Control], key: 'EQUAL', action: IncreaseFontSize }
+    - { mods: [Control], key: 'MINUS', action: DecreaseFontSize }
+    - { mods: [Control], key: '0',     action: ResetFontSize }
+
+    # Search
+    - { mods: [Control, Shift], key: 'F', action: SearchReverse }
+    - { mods: [],      key: 'F3', action: FocusNextSearchMatch,     mode: 'Search' }
+    - { mods: [Shift], key: 'F3', action: FocusPreviousSearchMatch, mode: 'Search' }
+
+    # Mouse
+    - { mods: [Control], mouse: Left,      action: FollowHyperlink }
+    - { mods: [],        mouse: Middle,    action: PasteSelection }
+    - { mods: [],        mouse: WheelDown, action: ScrollDown }
+    - { mods: [],        mouse: WheelUp,   action: ScrollUp }
+    - { mods: [Control], mouse: WheelDown, action: DecreaseFontSize }
+    - { mods: [Control], mouse: WheelUp,   action: IncreaseFontSize }
