@@ -33,7 +33,8 @@ Absence is a claim too. Search tools may skip symlinks and hidden files.
 
 Observations can expire between user session messages.
 Repeat a check before assuming system state that may have changed.
-Never restate an observation without a fresh check.
+A result holds until its inputs change. Then repeat only the part that covers the change.
+Run each test, build, or benchmark set once per code state, and name that state when you cite it.
 
 ## Execution
 
