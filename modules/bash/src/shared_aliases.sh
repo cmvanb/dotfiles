@@ -41,6 +41,10 @@ alias gss="git switch"
 alias gsc="git switch -c"
 alias wip="git add -A; git commit -m '[WIP]'"
 
+# Worktrunk
+alias wtl="wt list"
+alias wts="wt switch"
+
 # General
 alias bat="bat --force-colorization --no-paging --style=grid,numbers"
 alias cl="claude"

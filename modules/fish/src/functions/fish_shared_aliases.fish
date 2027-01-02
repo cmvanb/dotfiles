@@ -43,6 +43,10 @@ function fish_shared_aliases
     abbr -a gsc git switch -c
     abbr -a wip "git add -A; git commit -m '[WIP]'"
 
+    # Worktrunk
+    abbr -a wtl wt list
+    abbr -a wts wt switch
+
     # General
     alias bat "bat --force-colorization --no-paging --style=grid,numbers"
     abbr -a cl claude
