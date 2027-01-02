@@ -3,19 +3,19 @@
 [[entry]]
 type = "terminal"
 workspace = "proj"
-cwd = "~/Code/quack"
+cwd = "~/Code/recon"
 
 [[entry]]
 type = "browser"
 workspace = "proj"
-session = "gamedev-quack"
+session = "gamedev-recon"
 width = "66.667%"
 wait_for_network = true
 
 [[entry]]
 type = "terminal"
 workspace = "proj"
-cwd = "~/Code/quack"
+cwd = "~/Code/recon"
 command = "opencode"
 width = "45%"
 focused = true
@@ -23,5 +23,5 @@ focused = true
 [[entry]]
 type = "terminal"
 workspace = "proj"
-cwd = "~/Code/quack"
+cwd = "~/Code/recon"
 command = "edit"
